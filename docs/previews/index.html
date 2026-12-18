@@ -19,22 +19,24 @@ img {display:block;width:100%;border-radius:14px;box-shadow:0 6px 30px #28195914
 .mobile {max-width:390px}
 </style>
 <header><div><h1>Brand Studio</h1><p>Odoo 20 · Sample company · Select an image for full size</p></div>
-<nav aria-label="Screen"><button value="studio">Editor</button><button value="login">Sign in</button><button value="mobile">Mobile</button><button value="draft">Lagoon draft</button><button value="reset">Password reset</button></nav></header>
+<nav aria-label="Screen"><button value="editor">Studio</button><button value="compare">Compare</button><button value="wide">Full screen</button><button value="horizon">Horizon</button><button value="phone">Phone</button><button value="folio">Folio</button><button value="studio">Earlier editor</button><button value="login">Sign in</button><button value="mobile">Mobile</button><button value="draft">Lagoon draft</button><button value="reset">Password reset</button></nav></header>
 <main></main>
 <script>
 const buttons = document.querySelectorAll('button');
 function show(selected) {
   for (const button of buttons) button.setAttribute('aria-pressed',button === selected);
   const screen = selected.value;
-  const versions = ['draft','reset'].includes(screen) ? ['after'] : ['before','after'];
+  const current = ['editor','compare','wide','horizon','phone','folio'].includes(screen);
+  const file = ({horizon: 'login', phone: 'mobile'})[screen] || screen;
+  const versions = current ? ['studio'] : ['draft','reset'].includes(screen) ? ['after'] : ['before','after'];
   document.querySelector('main').replaceChildren(...versions.map(version => {
     const figure = document.createElement('figure');
-    if (screen === 'mobile') figure.className = 'mobile';
+    if (['mobile', 'phone'].includes(screen)) figure.className = 'mobile';
     const label = document.createElement('figcaption');
-    label.textContent = version === 'after' ? 'Redesign' : 'Before';
+    label.textContent = current ? selected.textContent : version === 'after' ? 'Redesign' : 'Before';
     const link = document.createElement('a');
     const img = new Image();
-    img.src = link.href = version + '-' + screen + '.png';
+    img.src = link.href = version + '-' + file + '.png';
     img.alt = selected.textContent + ' · ' + label.textContent;
     link.append(img);
     figure.append(label,link);

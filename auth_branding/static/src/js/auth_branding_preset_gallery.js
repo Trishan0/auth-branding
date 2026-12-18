@@ -22,6 +22,8 @@ export class AuthBrandingPresetGallery extends Component {
             applyingId: null,
             selectedId: null,
             presets: [],
+            query: "",
+            category: "all",
         });
 
         onWillStart(async () => {
@@ -40,6 +42,27 @@ export class AuthBrandingPresetGallery extends Component {
         });
     }
 
+    get visiblePresets() {
+        const query = this.state.query.trim().toLocaleLowerCase();
+        return this.state.presets.filter((preset) => {
+            const match = [preset.name, preset.description, preset.template]
+                .some((value) => value && value.toLocaleLowerCase().includes(query));
+            const panels = ["split", "sidebar", "horizon", "folio"].includes(preset.template);
+            switch (this.state.category) {
+                case "panel": return match && panels;
+                case "card": return match && !panels;
+                case "custom": return match && !preset.is_system;
+                default: return match;
+            }
+        });
+    }
+
+    isSelected(preset) {
+        const data = this.props.record.data;
+        return this.state.selectedId === preset.id &&
+            Object.entries(this.appliedDesign).every(([name, value]) => data[name] === value);
+    }
+
     getBackgroundStyle(preset) {
         if (preset.background_type === "mesh") {
             return `--ab-mesh-start: ${preset.gradient_start}; --ab-mesh-end: ${preset.gradient_end}; --ab-primary: ${preset.primary_color}; background: var(--ab-mesh)`;
@@ -47,7 +70,7 @@ export class AuthBrandingPresetGallery extends Component {
         if (preset.background_type === "solid") {
             return `background: ${preset.background_color}`;
         }
-        return `background: linear-gradient(135deg, ${preset.gradient_start}, ${preset.gradient_end})`;
+        return `background: linear-gradient(${preset.gradient_direction}, ${preset.gradient_start}, ${preset.gradient_end})`;
     }
 
     async applyPreset(preset) {
@@ -59,6 +82,10 @@ export class AuthBrandingPresetGallery extends Component {
                 [[preset.id]]
             );
             await this.props.record.update(values);
+            this.appliedDesign = Object.fromEntries(
+                Object.keys(values).filter((name) => name !== "background_image")
+                    .map((name) => [name, this.props.record.data[name]])
+            );
             this.state.selectedId = preset.id;
             this.notification.add(_t("%s applied to the preview.", preset.name), {
                 title: _t("Theme applied"),

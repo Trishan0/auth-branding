@@ -1,0 +1,193 @@
+/* Keep Odoo's status bar and dialogs available while the renderer fills the window. */
+.o_form_sheet_bg:has(.ab-controls.is-full) {
+    position: fixed !important;
+    inset: 0;
+    z-index: 1025;
+    overflow: auto;
+    background: var(--studio-paper);
+    padding: 12px !important;
+}
+.o_form_sheet_bg:has(.ab-controls.is-full) .o_auth_branding_header {
+    position: sticky;
+    top: -12px;
+    background: var(--studio-paper);
+    padding: 12px;
+    margin-bottom: 14px;
+    z-index: 6;
+    border-bottom: 1px solid var(--studio-line);
+}
+.o_form_sheet_bg:has(.ab-controls.is-full) .o_auth_branding_preview_column {
+    top: 84px;
+}
+.o_form_sheet:has(.ab-controls.is-collapsed) .o_auth_branding_editor {
+    display: none;
+}
+.o_form_sheet:has(.ab-controls.is-collapsed) .o_auth_branding_preview_column {
+    width: 100%;
+}
+.ab-controls .btn, .ab-controls select, .ab-preview-status .btn, .ab-compare {
+    color: inherit;
+    background: var(--studio-paper);
+    border: 1px solid var(--studio-line);
+    border-radius: 9px;
+}
+.ab-controls .btn:hover, .ab-preview-status .btn:hover, .ab-compare:hover {
+    color: inherit;
+    background: var(--studio-tint);
+}
+.ab-controls .btn[aria-pressed=true], .ab-compare[aria-pressed=true] {
+    color: white;
+    background: var(--studio-accent);
+}
+.ab-filter input { min-width: 0; }
+.ab-filter select { flex: none; }
+.o_form_sheet_bg:has(.ab-controls[data-theme=dark]) .o_form_statusbar {
+    background: var(--studio-paper);
+}
+.o_form_sheet_bg:has(.ab-controls[data-theme=dark]) .o_form_statusbar .btn-secondary {
+    color: var(--studio-fg);
+    background: var(--studio-tint);
+    border-color: var(--studio-line);
+}
+.o_form_sheet_bg:has(.ab-controls[data-theme=dark]) .ab-draft-state {
+    color: #ffdda1;
+    background: #473920;
+}
+.o_form_sheet_bg:has(.ab-controls[data-theme=dark]) .ab-live-state {
+    color: #92e6c4;
+    background: #183b35;
+}
+.o_form_sheet_bg:has(.ab-controls:not([data-theme=auto])) :is(.ab-draft-state, .ab-live-state) .o_field_widget {
+    color: inherit !important;
+}
+.ab-preset-gallery .ab-preset-art { height: 140px; }
+.ab-preset-art:is([data-layout=horizon], [data-layout=folio]) { justify-content: end; }
+.ab-preset-art[data-side=right]:is([data-layout=horizon], [data-layout=folio]) { justify-content: start; }
+.ab-preset-art:is([data-layout=horizon], [data-layout=folio]) .ab-preset-mini-card {
+    width: 43%;
+    height: 100%;
+    justify-content: center;
+    padding: 8%;
+    border-radius: 0;
+}
+.ab-preset-art[data-layout=horizon], .ab-mockup-art { position: relative; }
+.ab-mockup-art { width: 58%; background: linear-gradient(#554678, #f6aa77); }
+[data-layout=folio] .ab-mockup-art { margin: 4px; border-radius: 6px; background: linear-gradient(#cbe9df,#194c44); }
+.ab-preset-art[data-layout=horizon]::before, [data-layout=horizon] .ab-mockup-art::before {
+    content: "";
+    position: absolute;
+    inset: 0 43% 0 0;
+    background: radial-gradient(circle at 60% 65%, #fff1ce 12%, transparent 13%);
+}
+.ab-preset-art[data-layout=horizon]::after, [data-layout=horizon] .ab-mockup-art::after {
+    content: "";
+    position: absolute;
+    inset: 60% 43% 0 0;
+    background: linear-gradient(#715c88,#221e43);
+    clip-path: polygon(0 14%, 30% 33%, 47% 22%, 65% 46%, 100% 12%, 100% 100%, 0 100%);
+}
+.ab-preset-art[data-layout=horizon][data-side=right]::before,
+.ab-preset-art[data-layout=horizon][data-side=right]::after { left: 43%; right: 0; }
+[data-layout=horizon] .ab-mockup-art::before,
+[data-layout=horizon] .ab-mockup-art::after { right: 0; }
+
+/* Editor appearance stays outside the preview iframe. */
+.o_form_sheet_bg:has(.ab-controls[data-theme=dark]) {
+    color-scheme: dark;
+    --studio-paper: #202332;
+    --studio-tint: #303449;
+    --studio-accent: #816cc1;
+    --studio-fg: #edeef7;
+    --studio-muted: #b4b9d2;
+    --studio-input: #181b28;
+}
+.o_form_sheet_bg:has(.ab-controls[data-theme=light]) {
+    color-scheme: light;
+    --studio-paper: #fff;
+    --studio-tint: #f1eef9;
+    --studio-accent: #66519b;
+    --studio-fg: #252437;
+    --studio-muted: #62647b;
+    --studio-input: #fff;
+}
+.o_form_sheet_bg:has(.ab-controls:not([data-theme=auto])) {
+    background: var(--studio-paper);
+    color: var(--studio-fg);
+    --o-view-background-color: var(--studio-paper);
+    --border-color: var(--studio-line);
+}
+.o_form_sheet:has(.ab-controls:not([data-theme=auto])) :is(.ab-template-card, .ab-preset-card, .ab-design-health, .ab-preview-toolbar .btn-group .btn[aria-pressed=false]) {
+    background: var(--studio-paper);
+    color: var(--studio-fg);
+}
+.o_form_sheet:has(.ab-controls:not([data-theme=auto])) :is(.text-muted, .o_form_label, .o_field_widget, .ab-preview-toolbar a) {
+    color: var(--studio-muted) !important;
+}
+.o_form_sheet:has(.ab-controls:not([data-theme=auto])) :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea) {
+    color: var(--studio-fg);
+    background-color: var(--studio-input);
+}
+.o_form_sheet:has(.ab-controls[data-theme=dark]) :is(h2,h4,.nav-link.active,.o_horizontal_separator,.btn-link) {
+    color: #ddd6ff;
+}
+.o_form_sheet:has(.ab-controls[data-theme=dark]) input::placeholder { color: #b4b9d2; }
+
+/* Both sides share the same device transform. Only the clipping boundary moves. */
+.ab-before, .ab-wipe, .ab-divider {
+    position: absolute;
+    inset: 0;
+}
+.ab-before { overflow: hidden; background: white; }
+.ab-wipe {
+    appearance: none;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    direction: ltr;
+}
+.ab-divider {
+    width: 3px;
+    background: white;
+    box-shadow: 0 0 6px #0006;
+    transform: translateX(-50%);
+}
+.ab-divider::before {
+    content: "↔";
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #302746;
+    background: white;
+    box-shadow: 0 3px 12px #0003;
+    border-radius: 100%;
+    padding: 6px 10px;
+    font-size: 18px;
+}
+.ab-preview-container:has(.ab-wipe:focus-visible) { outline: 3px solid var(--studio-accent); }
+.ab-compare-label {
+    position: absolute;
+    top: 10px;
+    padding: 4px 10px;
+    color: white;
+    background: #231f38e0;
+    border-radius: 12px;
+    font-size: 12px;
+}
+.ab-left { left: 10px; }
+.ab-right { right: 10px; }
+.ab-preview-widget .ab-preview-toolbar {
+    align-self: center;
+    padding: 7px;
+    border-radius: 14px;
+    background: var(--studio-paper, var(--o-view-background-color));
+    box-shadow: 0 4px 16px #18133015;
+    border: 1px solid var(--studio-line);
+}
+.ab-preview-widget .ab-preview-toolbar .btn-group .btn { padding: 6px 8px; }
+.ab-preview-status .ab-zoom-in, .ab-preview-status .ab-zoom-out { min-width: 30px; }
+@media (max-width: 767px) {
+    .o_form_sheet_bg:has(.ab-controls.is-full) .o_auth_branding_header { position: static; }
+    .ab-filter { flex-wrap: wrap; }
+}

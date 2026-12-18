@@ -655,3 +655,65 @@ body.ab-template-centered .ab-card-header {
         outline: 2px solid Highlight !important;
     }
 }
+
+/* Horizon and Folio reuse the split form and its mobile reading order. */
+body.ab-template-horizon .ab-split-aside {
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: clamp(3rem, 14vh, 10rem);
+    flex: 1.25;
+}
+.ab-landscape {
+    position: absolute;
+    width: 100%;
+    height: 70%;
+    inset: auto 0 0;
+    pointer-events: none;
+}
+.ab-sun {
+    position: absolute;
+    left: 65%;
+    bottom: 36%;
+    transform: translate(-50%, 50%);
+    width: min(24%, 22vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff1ce;
+    box-shadow: 0 0 0 min(4vw, 4vh) #ffeec421;
+}
+body.ab-template-horizon.ab-bg-image :is(.ab-landscape, .ab-sun) { display: none; }
+body:is(.ab-template-horizon, .ab-template-folio) .ab-tagline {
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    margin: 0 !important;
+    opacity: 1;
+    line-height: 1.13;
+}
+body:is(.ab-template-horizon, .ab-template-folio) .ab-logo + .ab-tagline {
+    margin-top: 16px !important;
+    font-size: clamp(1.25rem, 2vw, 2rem);
+}
+body.ab-template-folio .ab-split-aside {
+    margin: clamp(12px, 2vw, 32px);
+    border-radius: clamp(18px, 3vw, 46px);
+    overflow: hidden;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex: 1.35;
+    background-attachment: scroll !important;
+}
+body.ab-template-folio .ab-branding-content {
+    text-align: start;
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body:is(.ab-template-horizon, .ab-template-folio) .ab-split-aside {
+        flex: none;
+        min-height: 180px;
+        padding: 24px;
+    }
+    body.ab-template-horizon .ab-landscape { height: 78%; }
+    body.ab-template-horizon .ab-sun { width: 56px; bottom: 39%; left: 72%; }
+}

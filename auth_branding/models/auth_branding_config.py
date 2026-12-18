@@ -7,6 +7,17 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import BinaryValue
 
 
+LAYOUTS = [
+    ("centered", "Centered Card"),
+    ("split", "Split Screen"),
+    ("fullbleed", "Full Bleed Background"),
+    ("minimal", "Minimal"),
+    ("sidebar", "Sidebar"),
+    ("horizon", "Horizon"),
+    ("folio", "Folio"),
+]
+
+
 class AuthBrandingConfig(models.Model):
     _name = "auth.branding.config"
     _description = "Authentication Branding Configuration"
@@ -161,13 +172,7 @@ class AuthBrandingConfig(models.Model):
     }
 
     template = fields.Selection(
-        [
-            ("centered", "Centered Card"),
-            ("split", "Split Screen"),
-            ("fullbleed", "Full Bleed Background"),
-            ("minimal", "Minimal"),
-            ("sidebar", "Sidebar"),
-        ],
+        LAYOUTS,
         string="Template",
         default="centered",
         required=True,

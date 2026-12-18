@@ -11,7 +11,7 @@ from markupsafe import Markup
 from odoo import fields, http
 from odoo.http import request
 
-from ..models.auth_branding_config import AuthBrandingConfig
+from ..models.auth_branding_config import LAYOUTS, AuthBrandingConfig
 
 
 class AuthBrandingController(http.Controller):
@@ -40,7 +40,7 @@ class AuthBrandingController(http.Controller):
         "to bottom left",
     }
     _BACKGROUND_TYPES = {"solid", "gradient", "mesh", "animated_gradient", "image"}
-    _TEMPLATES = {"centered", "split", "fullbleed", "minimal", "sidebar"}
+    _TEMPLATES = {key for key, _label in LAYOUTS}
     _SPLIT_ALIGNMENTS = {"left", "right"}
     _COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 

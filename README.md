@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://www.odoo.com/documentation/20.0/"><img src="https://img.shields.io/badge/Odoo-20.0-714B67?style=for-the-badge&amp;logo=odoo&amp;logoColor=white" alt="Odoo 20" /></a>
-  <img src="https://img.shields.io/badge/Module-20.0.3.1.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.1.0" />
+  <img src="https://img.shields.io/badge/Module-20.0.3.2.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.2.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-LGPL--3-2563EB?style=for-the-badge" alt="LGPL-3 license" /></a>
   <img src="https://img.shields.io/badge/Status-Beta-F59E0B?style=for-the-badge" alt="Beta status" />
 </p>
@@ -41,7 +41,7 @@ The login page is often the first—and most frequently repeated—touchpoint be
 
 ## 🖥️ Product tour
 
-[Desktop sign-in](docs/previews/after-login.png) · [Mobile sign-in](docs/previews/after-mobile.png) · [Password reset](docs/previews/after-reset.png) · [Lagoon draft](docs/previews/after-draft.png)
+[Horizon](docs/previews/studio-login.png) · [Mobile](docs/previews/studio-mobile.png) · [Folio](docs/previews/studio-folio.png) · [Dark editor](docs/previews/studio-compare.png) · [Password reset](docs/previews/after-reset.png) · [Lagoon draft](docs/previews/after-draft.png)
 
 Open [the comparison gallery](docs/previews/index.html) locally to compare the original and updated layouts. The screenshots use a fictional Northstar workspace on Odoo 20.
 
@@ -50,7 +50,7 @@ Open [the comparison gallery](docs/previews/index.html) locally to compare the o
 Edit identity, layout, colors, backgrounds, content, and advanced presentation settings while the authentication page updates in the responsive preview.
 
 <p align="center">
-  <img src="docs/previews/after-studio.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
+  <img src="docs/previews/studio-editor.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
 </p>
 
 <p align="center"><em>Build the page on the left and inspect the user experience on the right.</em></p>
@@ -88,7 +88,7 @@ The public authentication pages read only from the active published version. A d
 
 ### Brand Studio
 
-- Five responsive layouts: **Centered**, **Split Screen**, **Full Bleed**, **Minimal**, and **Sidebar**.
+- Seven layouts include **Horizon**, **Folio**, **Centered**, **Split Screen**, **Full Bleed**, **Minimal**, and **Sidebar**.
 - Sticky preview with **desktop, tablet, and mobile** viewport controls.
 - Instant switching between **Login, Sign Up, and Reset Password** pages.
 - **Draft versus Published** comparison from the same preview toolbar.
@@ -108,9 +108,9 @@ The public authentication pages read only from the active published version. A d
 
 ### Presets and guided setup
 
-Choose from ten built-in themes.
+Search twelve built-in themes or filter by split layouts, single cards, and your own company themes.
 
-`Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern` · `Lagoon` · `Mulberry`
+`Dawn` · `Atelier` · `Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern` · `Lagoon` · `Mulberry`
 
 - Three-step **Quick Setup** for identity, style, and review.
 - Automatic primary and secondary color suggestions from an uploaded logo.
@@ -242,7 +242,7 @@ Frontend tests are registered in `web.assets_unit_tests`. Open `/web/tests` in a
 Recommended browser verification:
 
 - Login, signup, and password-reset pages.
-- All five layouts at desktop, tablet, and mobile sizes.
+- All seven layouts at desktop, tablet, and mobile sizes.
 - Light, automatic, and dark modes—including browser autofill.
 - Left/right Split and Sidebar alignment.
 - Draft isolation, scheduled release, rollback, and asset caching.
@@ -282,6 +282,14 @@ Yes. Export a versioned JSON package, import it into the destination database as
 </details>
 
 ## 🗺️ Release highlights
+
+### 20.0.3.2.0
+
+- Select **Full screen** to expand the workspace. Hide the editor panel to inspect a larger preview. Press Escape to leave full screen.
+- Choose **Light**, **Dark**, or **Odoo theme** for the editor. This browser preference leaves the published page unchanged.
+- Use **Compare** to drag the boundary between the published page on the left and the draft on the right. The slider also accepts arrow keys. Zoom from 20% to 200% or select **Fit**.
+- Undo and redo up to 40 design changes in the current unsaved draft. Continuous color changes are grouped. Saving, discarding or leaving the record clears history. File uploads are excluded.
+- Try **Dawn** for the illustrated Horizon layout. **Atelier** uses Folio with a gradient until you choose **Background → Image** and upload your own photo. The sample screenshot uses Odoo's website demo photo `peak.jpg`. The preset includes no photo.
 
 ### 20.0.3.1.0
 

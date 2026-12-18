@@ -5,15 +5,26 @@
             <div class="ab-preset-loading py-5 text-center text-muted" t-if="this.state.loading">
                 <i class="oi oi-spin me-2" data-icon="autorenew"/>Loading themes…
             </div>
-            <div class="row g-3" t-else="">
-                <div class="col-12 col-sm-6" t-foreach="this.state.presets" t-as="preset" t-key="preset.id">
+            <div t-else="" class="row g-3">
+                <div class="col-12 d-flex gap-2 ab-filter">
+                    <input type="search" placeholder="Search themes" aria-label="Search themes" class="form-control"
+                           t-att-value="this.state.query" t-on-input="ev => this.state.query = ev.target.value"/>
+                    <select class="form-select w-auto" aria-label="Theme category" t-on-change="ev => this.state.category = ev.target.value">
+                        <option value="all">All themes</option>
+                        <option value="panel">Split layouts</option>
+                        <option value="card">Single card</option>
+                        <option value="custom">My themes</option>
+                    </select>
+                </div>
+                <p t-if="!this.visiblePresets.length" role="status">No matching themes. Try another search or category.</p>
+                <div class="col-12 col-sm-6" t-foreach="this.visiblePresets" t-as="preset" t-key="preset.id">
                     <button
                         type="button"
                         class="ab-preset-card w-100 text-start"
-                        t-att-class="{ 'is-selected': this.state.selectedId === preset.id }"
+                        t-att-class="{ 'is-selected': this.isSelected(preset) }"
                         t-on-click="() => this.applyPreset(preset)"
                         t-att-disabled="this.state.applyingId !== null"
-                        t-att-aria-pressed="this.state.selectedId === preset.id ? 'true' : 'false'"
+                        t-att-aria-pressed="this.isSelected(preset) ? 'true' : 'false'"
                     >
                         <div class="ab-preset-art" t-att-data-layout="preset.template" t-att-data-side="preset.split_alignment" t-att-style="this.getBackgroundStyle(preset)">
                             <div class="ab-preset-mini-card" t-att-style="`background: ${preset.card_background_color}`">
@@ -32,7 +43,7 @@
                                     <span t-att-style="`background: ${preset.button_color}`"/>
                                 </span>
                                 <span class="badge text-bg-info" t-if="!preset.is_system">Custom</span>
-                                <i class="oi text-success" data-icon="check_circle" t-if="this.state.selectedId === preset.id"/>
+                                <i class="oi text-success" data-icon="check_circle" t-if="this.isSelected(preset)"/>
                                 <i class="oi oi-spin" data-icon="autorenew" t-if="this.state.applyingId === preset.id"/>
                             </div>
                             <p class="small text-muted mb-0 mt-1"><t t-out="preset.description"/></p>

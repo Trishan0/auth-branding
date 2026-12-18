@@ -1,5 +1,6 @@
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user
+from odoo.tools import BinaryBytes
 
 
 class TestAuthBrandingPreset(TransactionCase):
@@ -14,6 +15,13 @@ class TestAuthBrandingPreset(TransactionCase):
         self.assertEqual(self.config.template, "split")
         self.assertEqual(self.config.primary_color, "#2563EB")
         self.assertEqual(self.config.background_type, "gradient")
+
+    def test_folio_palette_preserves_existing_photo(self):
+        self.config.background_image = BinaryBytes(b"company photo")
+        preset = self.env.ref("auth_branding.preset_folio")
+        self.assertNotIn("background_image", preset.get_values_for_editor())
+        preset.apply_preset(self.config.id)
+        self.assertEqual(self.config.background_image.content, b"company photo")
 
     def test_dark_elegance_remains_coherently_dark_in_split_layouts(self):
         preset = self.env.ref("auth_branding.preset_dark_elegance")

@@ -1,6 +1,6 @@
 {
     "name": "Auth Branding",
-    "version": "20.0.3.1.0",
+    "version": "20.0.3.2.0",
     "author": "Trishan Fernando",
     "maintainer": "Trishan Fernando",
     "maintainers": ["Trishan Fernando"],
@@ -32,6 +32,9 @@ preview, accessible styling, draft publishing, rollback, and portable brand pack
         "web.assets_backend": [
             "auth_branding/static/src/css/auth_branding_mesh.css",
             "auth_branding/static/src/js/auth_branding_preview.js",
+            "auth_branding/static/src/js/auth_branding_studio.js",
+            "auth_branding/static/src/xml/auth_branding_studio.xml",
+            "auth_branding/static/src/css/auth_branding_studio.css",
             "auth_branding/static/src/js/auth_branding_preset_gallery.js",
             "auth_branding/static/src/js/auth_branding_accessibility.js",
             "auth_branding/static/src/xml/auth_branding_preview.xml",

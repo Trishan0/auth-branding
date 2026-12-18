@@ -66,7 +66,7 @@ registry.category("fields").add("auth_branding_template_picker", {
 });
 
 
-const PREVIEW_FIELDS = [
+export const PREVIEW_FIELDS = [
     "company_id", "template", "tagline", "primary_color", "secondary_color",
     "background_type", "background_color", "gradient_start", "gradient_end",
     "gradient_direction", "background_overlay_opacity", "font_family", "text_color",
@@ -96,8 +96,8 @@ export class AuthBrandingPreview extends Component {
 
     get viewport() {
         const [width, height] = DEVICES[this.state.device];
-        const scale = this.state.actualSize ? 1 : Math.min(
-            1, this.state.availableWidth / width, 660 / height
+        const scale = this.state.zoom || Math.min(
+            1, this.state.availableWidth / width, this.state.availableHeight / height
         );
         return {
             width, height, scale,
@@ -113,9 +113,16 @@ export class AuthBrandingPreview extends Component {
             mode: "draft",
             iframeSrc: "",
             ready: false,
-            actualSize: false,
+            zoom: 0,
+            compare: false,
+            divider: 50,
             availableWidth: 420,
+            availableHeight: 660,
         });
+        const fitHeight = () => {
+            // Leave room for the workspace header and the device toolbar.
+            this.state.availableHeight = Math.max(240, window.innerHeight - 380);
+        };
         const observer = new ResizeObserver(([entry]) => {
             this.state.availableWidth = Math.max(1, Math.floor(entry.contentRect.width));
         });
@@ -131,9 +138,12 @@ export class AuthBrandingPreview extends Component {
         };
         onMounted(() => {
             observer.observe(this.shell());
+            fitHeight();
+            window.addEventListener("resize", fitHeight);
             window.addEventListener("message", onReceiverReady);
         });
         onWillUnmount(() => window.removeEventListener("message", onReceiverReady));
+        onWillUnmount(() => window.removeEventListener("resize", fitHeight));
         onWillUnmount(() => observer.disconnect());
 
         // Reload the iframe only when the page structure changes.
@@ -207,17 +217,30 @@ export class AuthBrandingPreview extends Component {
         return this.buildPreviewUrl(this.props.record.data, false);
     }
 
-    buildPreviewUrl(data, embedded = true) {
+    get publishedUrl() {
+        return this.buildPreviewUrl(this.props.record.data, false, "published");
+    }
+
+    zoomBy(amount) {
+        this.state.zoom = Math.min(2, Math.max(0.2, (this.viewport.percent + amount) / 100));
+    }
+
+    toggleCompare() {
+        this.state.mode = "draft";
+        this.state.compare = !this.state.compare;
+    }
+
+    buildPreviewUrl(data, embedded = true, mode = this.state.mode) {
         const params = new URLSearchParams({
             page: this.state.page,
-            mode: this.state.mode,
+            mode,
         });
         const companyId = this.extractValue(data.company_id);
         if (companyId) {
             params.set("company_id", companyId);
         }
         // Only layout needs server rendering. Send draft copy and styling via postMessage.
-        if (embedded && this.state.mode === "draft") {
+        if (embedded && mode === "draft") {
             params.set("embedded", "1");
             if (data.template) {
                 params.set("template", data.template);
@@ -254,6 +277,7 @@ export class AuthBrandingPreview extends Component {
     }
 
     setMode(mode) {
+        this.state.compare = false;
         this.state.mode = mode;
     }
 

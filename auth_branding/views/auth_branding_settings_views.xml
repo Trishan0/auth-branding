@@ -32,6 +32,7 @@
                             Published
                             <field name="published_at" readonly="1" class="mb-0"/>
                         </div>
+                        <widget name="auth_branding_studio_controls"/>
                         <details class="ab-studio-tools">
                             <summary><i class="oi" data-icon="settings" title="Tools"/> Theme tools</summary>
                             <div class="ab-tools-panel">
@@ -95,8 +96,11 @@
                                     </div>
                                     <group string="Page Structure">
                                         <field name="template" widget="auth_branding_template_picker" nolabel="1" colspan="2" />
-                                        <field name="split_alignment" invisible="template not in ('split', 'sidebar')" />
+                                        <field name="split_alignment" invisible="template not in ('split', 'sidebar', 'horizon', 'folio')" />
                                     </group>
+                                    <p class="text-muted" invisible="template != 'folio'">
+                                        Choose Image under Background and upload a photo to fill the inset panel.
+                                    </p>
                                     <group string="Card Style">
                                         <field name="card_background_color" widget="auth_branding_color" />
                                         <field name="glassmorphism" widget="boolean_toggle" />

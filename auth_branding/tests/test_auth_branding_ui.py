@@ -76,6 +76,51 @@ class TestAuthBrandingUi(HttpCase):
             f"/odoo/auth.branding.config/{config.id}", code, login="admin", timeout=120
         )
 
+    def test_studio_workspace_history_filters_and_compare(self):
+        config = self.env["auth.branding.config"]._get_or_create_config()
+        config.template = "centered"
+        config.action_publish()
+        code = WAIT_FOR_JS + """
+            (async () => {
+                const click = async selector => (await waitFor(selector)).click();
+                await click(".ab-full-toggle");
+                await waitFor(".ab-controls.is-full");
+                const select = await waitFor(".ab-controls select");
+                select.value = "dark";
+                select.dispatchEvent(new Event("change"));
+                await waitFor('.ab-controls[data-theme="dark"]');
+                const search = await waitFor(".ab-filter input");
+                search.value = "Dawn";
+                search.dispatchEvent(new Event("input"));
+                await waitFor(".ab-preset-art[data-layout=horizon]");
+                await click(".ab-preset-card:has([data-layout=horizon])");
+                await waitFor('iframe[src*="template=horizon"]');
+                await click(".ab-undo:not(:disabled)");
+                await waitFor('iframe[src*="template=centered"]');
+                await click(".ab-redo:not(:disabled)");
+                await waitFor('iframe[src*="template=horizon"]');
+                await click(".ab-compare");
+                await waitFor('.ab-before iframe[src*="mode=published"]');
+                const slider = await waitFor(".ab-wipe");
+                slider.value = "25";
+                slider.dispatchEvent(new Event("input"));
+                await waitFor('.ab-divider[style*="25%"]');
+                await click(".ab-sidebar-toggle");
+                await waitFor(".ab-controls.is-collapsed");
+                if (document.querySelector(".o_auth_branding_editor").offsetWidth) {
+                    throw new Error("Editor did not collapse");
+                }
+                await click(".ab-sidebar-toggle");
+                await click(".ab-full-toggle");
+                await click(".o_form_button_cancel");
+                await waitFor(".ab-undo:disabled");
+                console.log("test successful");
+            })().catch(error => console.error(error.message));
+        """
+        self.browser_js(
+            f"/odoo/auth.branding.config/{config.id}", code, login="admin", timeout=60
+        )
+
     def test_repair_low_contrast_palette(self):
         config = self.env["auth.branding.config"]._get_or_create_config()
         config.write({

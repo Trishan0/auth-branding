@@ -45,6 +45,24 @@ class TestAuthBrandingController(HttpCase):
         self.assertIn("background: var(--ab-mesh)", preview.text)
         self.assertIn("no-store", preview.headers["Cache-Control"])
 
+    def test_panel_layouts_follow_publication_and_preview(self):
+        config = self.env["auth.branding.config"]._get_or_create_config()
+        for layout in ("horizon", "folio"):
+            self.env.ref(f"auth_branding.preset_{layout}").apply_preset(config.id)
+            config.action_publish()
+            page = self.url_open("/web/login").text
+            self.assertIn(f"ab-template-{layout}", page)
+            self.assertIn("ab-template-split", page)
+            self.assertEqual('class="ab-landscape"' in page, layout == "horizon")
+
+        self.authenticate("admin", "admin")
+        self.assertIn("ab-landscape", self.url_open(
+            "/auth_branding/preview?template=horizon"
+        ).text)
+        self.assertNotIn("ab-landscape", self.url_open(
+            "/auth_branding/preview?mode=published&template=horizon"
+        ).text)
+
     def test_invalid_image_field_returns_not_found(self):
         response = self.url_open("/auth_branding/image/not_allowed")
         self.assertEqual(response.status_code, 404)
