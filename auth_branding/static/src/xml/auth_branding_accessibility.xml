@@ -9,6 +9,13 @@
                 <span class="ms-auto small text-muted">Show details</span>
             </summary>
             <div class="ab-design-health-list mt-2">
+                <p t-if="this.props.record.data.glassmorphism" class="small mb-2">
+                    Ratios use the solid card color. Check translucent areas against the background in preview.
+                </p>
+                <button t-if="this.checks.length - this.passedCount > 1" type="button"
+                        class="btn btn-sm btn-primary ab-fix-all" t-on-click="() => this.fixChecks(this.checks)">
+                    Fix all failing colors
+                </button>
                 <div class="d-flex align-items-start gap-2 py-2" t-foreach="this.checks" t-as="check" t-key="check.key">
                     <i class="oi mt-1" t-att-class="check.pass ? 'text-success' : 'text-danger'" t-att-data-icon="check.pass ? 'check_circle' : 'error'" />
                     <div class="flex-grow-1">
@@ -19,7 +26,7 @@
                                 t-if="!check.pass"
                                 type="button"
                                 class="btn btn-sm btn-outline-primary ms-auto ab-contrast-fix"
-                                t-on-click="() => this.fixCheck(check)"
+                                t-on-click="() => this.fixChecks([check])"
                             >Fix contrast</button>
                         </div>
                         <div class="small text-muted"><t t-out="check.hint"/></div>

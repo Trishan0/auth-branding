@@ -106,7 +106,7 @@ function updateCustomCss(value) {
 }
 
 function updateBackground(values) {
-    const type = ["solid", "gradient", "animated_gradient", "image"].includes(
+    const type = ["solid", "gradient", "mesh", "animated_gradient", "image"].includes(
         values.background_type
     )
         ? values.background_type
@@ -136,6 +136,8 @@ function updateBackground(values) {
         background = color;
     } else if (type === "gradient") {
         background = `linear-gradient(${direction}, ${start}, ${end})`;
+    } else if (type === "mesh") {
+        background = "var(--ab-mesh)";
     } else if (type === "animated_gradient") {
         background = `linear-gradient(-45deg, ${start}, ${end}, ${primary})`;
     } else {
@@ -162,17 +164,22 @@ function updateBackground(values) {
 body.ab-template-centered,
 body.ab-template-minimal,
 body.ab-template-fullbleed {
+    --ab-mesh-start: ${start};
+    --ab-mesh-end: ${end};
     background: ${background};
     background-size: ${backgroundSize};
     animation: ${animation};
 }
 body.ab-template-split .ab-split-aside,
 body.ab-template-sidebar .ab-split-aside {
+    --ab-mesh-start: ${start};
+    --ab-mesh-end: ${end};
     background: ${background};
     background-size: ${backgroundSize};
     animation: ${animation};
 }`;
     document.body.classList.toggle("ab-bg-animated", type === "animated_gradient");
+    document.body.classList.toggle("ab-bg-mesh", type === "mesh");
     document.body.classList.toggle("ab-bg-image", type === "image");
 }
 
@@ -299,8 +306,9 @@ function applyUpdate(values) {
     if (typeof values.show_loading_animation === "boolean") {
         const loaderSignature = `${values.show_loading_animation}:${values.loading_animation_type}`;
         if (loaderSignature !== lastLoaderSignature) {
+            // Keep the initial frame visible. Replay only after a loader edit.
+            updateLoaderPreview(Boolean(lastLoaderSignature && values.show_loading_animation));
             lastLoaderSignature = loaderSignature;
-            updateLoaderPreview(values.show_loading_animation);
         }
     }
     if (values.custom_css !== undefined) {
@@ -312,7 +320,7 @@ window.addEventListener("message", (event) => {
     if (
         event.origin !== window.location.origin ||
         event.source !== window.parent ||
-        !document.querySelector("[data-auth-branding-preview]") ||
+        !document.querySelector('[data-auth-branding-preview][data-preview-mode="draft"]') ||
         event.data?.type !== "auth_branding:update" ||
         !event.data.values ||
         typeof event.data.values !== "object"
@@ -321,3 +329,11 @@ window.addEventListener("message", (event) => {
     }
     applyUpdate(event.data.values);
 });
+
+// Request the current draft only after the listener is installed.
+if (
+    window.parent !== window &&
+    document.querySelector('[data-auth-branding-preview][data-preview-mode="draft"]')
+) {
+    window.parent.postMessage({ type: "auth_branding:ready" }, window.location.origin);
+}

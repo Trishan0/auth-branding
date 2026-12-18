@@ -55,6 +55,7 @@ class AuthBrandingWizard(models.TransientModel):
         [
             ("solid", "Solid Color"),
             ("gradient", "Gradient"),
+            ("mesh", "Mesh Gradient"),
             ("animated_gradient", "Animated Gradient"),
             ("image", "Image"),
         ],

@@ -13,8 +13,9 @@
                         t-att-class="{ 'is-selected': this.state.selectedId === preset.id }"
                         t-on-click="() => this.applyPreset(preset)"
                         t-att-disabled="this.state.applyingId !== null"
+                        t-att-aria-pressed="this.state.selectedId === preset.id ? 'true' : 'false'"
                     >
-                        <div class="ab-preset-art" t-att-style="this.getBackgroundStyle(preset)">
+                        <div class="ab-preset-art" t-att-data-layout="preset.template" t-att-data-side="preset.split_alignment" t-att-style="this.getBackgroundStyle(preset)">
                             <div class="ab-preset-mini-card" t-att-style="`background: ${preset.card_background_color}`">
                                 <span class="ab-preset-mini-logo" t-att-style="`background: ${preset.primary_color}`"/>
                                 <span class="ab-preset-mini-line"/>
@@ -22,11 +23,15 @@
                                 <span class="ab-preset-mini-button" t-att-style="`background: ${preset.button_color}; border-radius: ${preset.button_border_radius}px`"/>
                             </div>
                         </div>
-                        <div class="p-3">
+                        <div class="ab-preset-caption">
                             <div class="d-flex align-items-center gap-2">
                                 <strong class="flex-grow-1"><t t-out="preset.name"/></strong>
-                                <span class="badge text-bg-light" t-if="preset.is_system">Built in</span>
-                                <span class="badge text-bg-info" t-else="">Custom</span>
+                                <span class="ab-swatches" aria-hidden="true">
+                                    <span t-att-style="`background: ${preset.gradient_start}`"/>
+                                    <span t-att-style="`background: ${preset.gradient_end}`"/>
+                                    <span t-att-style="`background: ${preset.button_color}`"/>
+                                </span>
+                                <span class="badge text-bg-info" t-if="!preset.is_system">Custom</span>
                                 <i class="oi text-success" data-icon="check_circle" t-if="this.state.selectedId === preset.id"/>
                                 <i class="oi oi-spin" data-icon="autorenew" t-if="this.state.applyingId === preset.id"/>
                             </div>

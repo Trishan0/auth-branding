@@ -41,6 +41,9 @@ export class AuthBrandingPresetGallery extends Component {
     }
 
     getBackgroundStyle(preset) {
+        if (preset.background_type === "mesh") {
+            return `--ab-mesh-start: ${preset.gradient_start}; --ab-mesh-end: ${preset.gradient_end}; --ab-primary: ${preset.primary_color}; background: var(--ab-mesh)`;
+        }
         if (preset.background_type === "solid") {
             return `background: ${preset.background_color}`;
         }

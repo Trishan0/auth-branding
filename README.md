@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://www.odoo.com/documentation/20.0/"><img src="https://img.shields.io/badge/Odoo-20.0-714B67?style=for-the-badge&amp;logo=odoo&amp;logoColor=white" alt="Odoo 20" /></a>
-  <img src="https://img.shields.io/badge/Module-20.0.3.0.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.0.0" />
+  <img src="https://img.shields.io/badge/Module-20.0.3.1.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.1.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-LGPL--3-2563EB?style=for-the-badge" alt="LGPL-3 license" /></a>
   <img src="https://img.shields.io/badge/Status-Beta-F59E0B?style=for-the-badge" alt="Beta status" />
 </p>
@@ -41,12 +41,16 @@ The login page is often the first—and most frequently repeated—touchpoint be
 
 ## 🖥️ Product tour
 
+[Desktop sign-in](docs/previews/after-login.png) · [Mobile sign-in](docs/previews/after-mobile.png) · [Password reset](docs/previews/after-reset.png) · [Lagoon draft](docs/previews/after-draft.png)
+
+Open [the comparison gallery](docs/previews/index.html) locally to compare the original and updated layouts. The screenshots use a fictional Northstar workspace on Odoo 20.
+
 ### A visual studio with the result beside you
 
 Edit identity, layout, colors, backgrounds, content, and advanced presentation settings while the authentication page updates in the responsive preview.
 
 <p align="center">
-  <img src="auth_branding/static/description/Screenshot-02.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
+  <img src="docs/previews/after-studio.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
 </p>
 
 <p align="center"><em>Build the page on the left and inspect the user experience on the right.</em></p>
@@ -96,7 +100,7 @@ The public authentication pages read only from the active published version. A d
 
 - Company logo, favicon, tagline, page titles, and welcome messages.
 - Primary, secondary, text, card, background, and button color controls.
-- Solid, gradient, animated-gradient, and image backgrounds.
+- Solid, linear gradient, mesh gradient, animated gradient, and image backgrounds.
 - Split alignment, glassmorphism, blur, opacity, and border-radius controls.
 - Curated typography choices with system-font fallback.
 - Light, dark, or device-controlled appearance.
@@ -104,9 +108,9 @@ The public authentication pages read only from the active published version. A d
 
 ### Presets and guided setup
 
-Start from eight professionally configured themes:
+Choose from ten built-in themes.
 
-`Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern`
+`Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern` · `Lagoon` · `Mulberry`
 
 - Three-step **Quick Setup** for identity, style, and review.
 - Automatic primary and secondary color suggestions from an uploaded logo.
@@ -278,6 +282,16 @@ Yes. Export a versioned JSON package, import it into the destination database as
 </details>
 
 ## 🗺️ Release highlights
+
+### 20.0.3.1.0
+
+- Choose **Lagoon** or **Mulberry** to start with a static mesh. Adjust the two gradient colors and primary color to tune the blend.
+- Switch between **Fit** and **Actual size** to inspect the desktop, tablet and phone layouts. The embedded draft follows unsaved edits. The new-tab link opens the last saved preview. Save uploaded images before inspecting them.
+- Open **Design health** to repair individual colors or all failing pairs together. The checks use solid surfaces. Inspect glass effects, custom CSS and background images separately.
+- Review changed setting names above the editor before publishing. Each publication gets new asset URLs so returning users receive the current theme.
+- Embedded previews keep draft copy and links out of the URL. Preview forms cannot submit.
+
+See the [roadmap](ROADMAP.md) for the initial audit and future work.
 
 ### 20.0.3.0.0
 

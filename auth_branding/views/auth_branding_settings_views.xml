@@ -4,7 +4,7 @@
         <field name="name">auth.branding.config.view.form</field>
         <field name="model">auth.branding.config</field>
         <field name="arch" type="xml">
-            <form string="Authentication Branding" class="o_auth_branding_form">
+            <form create="0" string="Authentication Branding" class="o_auth_branding_form">
                 <header>
                     <button name="action_save" string="Save Draft" type="object" />
                     <button name="action_publish" string="Publish" type="object" class="oe_highlight" />
@@ -13,14 +13,6 @@
                     <button name="action_discard_draft" string="Discard Draft" type="object" invisible="not active_version_id or not has_unpublished_changes" confirm="Discard the current draft and restore the published version?" />
                     <button name="action_open_setup_wizard" string="Quick Setup" type="object" icon="wand_stars" />
                     <button name="action_open_version_history" string="Version History" type="object" icon="history" invisible="not version_ids" />
-                    <button name="action_export_branding" string="Export" type="object" icon="download" />
-                    <button name="action_open_import_wizard" string="Import" type="object" icon="upload" />
-                    <button
-                        name="action_reset_defaults"
-                        string="Reset to Defaults"
-                        type="object"
-                        confirm="Reset all branding options for this company to their defaults?"
-                    />
                     <field name="company_id" invisible="1" />
                     <field name="active_version_id" invisible="1" />
                     <field name="version_ids" invisible="1" />
@@ -29,23 +21,34 @@
                     <field name="has_unpublished_changes" invisible="1" />
                 </header>
                 <sheet>
-                    <div class="o_auth_branding_header d-flex align-items-center mb-3">
-                        <div class="flex-grow-1">
-                            <h2 class="mb-1">Authentication Brand Studio</h2>
-                            <p class="text-muted mb-0">
-                                Editing the sign-in experience for
-                                <field name="company_id" readonly="1" options="{'no_open': True}" class="d-inline-block" />
-                            </p>
+                    <div class="o_auth_branding_header">
+                        <i class="oi ab-studio-icon" data-icon="palette" title="Brand Studio"/>
+                        <div class="me-auto">
+                            <h2 class="mb-0">Brand Studio</h2>
+                            <field name="company_id" readonly="1" options="{'no_open': True}" class="text-muted mb-0"/>
                         </div>
+                        <div class="ab-live-state" role="status" invisible="has_unpublished_changes or not active_version_id">
+                            <i class="oi" data-icon="check_circle" title="Published"/>
+                            Published
+                            <field name="published_at" readonly="1" class="mb-0"/>
+                        </div>
+                        <details class="ab-studio-tools">
+                            <summary><i class="oi" data-icon="settings" title="Tools"/> Theme tools</summary>
+                            <div class="ab-tools-panel">
+                    <button name="action_export_branding" string="Export" type="object" icon="download" />
+                    <button name="action_open_import_wizard" string="Import" type="object" icon="upload" />
+                    <button
+                        name="action_reset_defaults"
+                        string="Reset to Defaults"
+                        type="object"
+                        confirm="Reset all branding options for this company to their defaults?"
+                    />
+                            </div>
+                        </details>
                     </div>
-                    <div class="alert alert-warning d-flex align-items-center py-2" role="status" invisible="not has_unpublished_changes">
-                        <i class="oi me-2" data-icon="edit" title="Draft" />
-                        <span>This is a draft. Publish when you are ready to update the live authentication pages.</span>
-                    </div>
-                    <div class="alert alert-success d-flex align-items-center py-2" role="status" invisible="has_unpublished_changes or not active_version_id">
-                        <i class="oi me-2" data-icon="check_circle" title="Published" />
-                        <span>Published and up to date.</span>
-                        <field name="published_at" class="ms-auto" readonly="1" />
+                    <div class="ab-draft-state" role="status" invisible="not has_unpublished_changes">
+                        <strong>Unpublished changes</strong>
+                        <field name="draft_changes" readonly="1" class="mb-0 text-wrap"/>
                     </div>
                     <div class="row g-4 o_auth_branding_workspace">
                         <div class="col-xl-5 col-lg-6 o_auth_branding_editor">
@@ -55,12 +58,12 @@
                                     <div class="mb-3">
                                         <div class="d-flex align-items-start gap-2">
                                             <div class="flex-grow-1">
-                                                <h4 class="mb-1">Choose a starting point</h4>
+                                                <h4 class="mb-1">Theme library</h4>
                                                 <p class="text-muted mb-0">
-                                                    Applying a theme updates the preview first. Save only when you are happy with it.
+                                                    Select a theme to try it in your draft.
                                                 </p>
                                             </div>
-                                            <button name="action_open_save_preset_wizard" string="Save Current Theme" type="object" class="btn-secondary" icon="bookmark" />
+                                            <button name="action_open_save_preset_wizard" string="Save theme" type="object" class="btn-secondary text-nowrap" icon="bookmark" />
                                         </div>
                                     </div>
                                     <widget name="auth_branding_preset_gallery" />
@@ -123,12 +126,12 @@
                                         <field
                                             name="gradient_start"
                                             widget="auth_branding_color"
-                                            invisible="background_type not in ('gradient', 'animated_gradient')"
+                                            invisible="background_type not in ('gradient', 'mesh', 'animated_gradient')"
                                         />
                                         <field
                                             name="gradient_end"
                                             widget="auth_branding_color"
-                                            invisible="background_type not in ('gradient', 'animated_gradient')"
+                                            invisible="background_type not in ('gradient', 'mesh', 'animated_gradient')"
                                         />
                                         <field
                                             name="gradient_direction"

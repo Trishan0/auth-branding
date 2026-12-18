@@ -1,0 +1,9 @@
+/* Resolve the palette on the same element as the background. */
+.ab-preset-art,
+body:is(.ab-template-centered, .ab-template-minimal, .ab-template-fullbleed),
+body:is(.ab-template-sidebar, .ab-template-split) .ab-split-aside {
+    --ab-mesh:
+        radial-gradient(ellipse at 8% 4%, var(--ab-mesh-start), transparent 65%),
+        radial-gradient(ellipse at 92% 85%, var(--ab-primary), transparent 62%),
+        linear-gradient(125deg, var(--ab-primary), var(--ab-mesh-end) 68%);
+}

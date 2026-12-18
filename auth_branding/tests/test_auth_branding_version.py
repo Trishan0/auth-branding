@@ -27,6 +27,18 @@ class TestAuthBrandingVersion(TransactionCase):
         )
         self.assertEqual(self.config._get_published_resource(), published_version)
 
+    def test_review_lists_labels_and_only_publish_rotates_assets(self):
+        version = self.config._get_frontend_values()["asset_version"]
+        self.config.write({"primary_color": "#445566", "custom_css": ".card { padding: 0 }"})
+        summary = self.config.draft_changes
+        self.assertIn(self.config._fields["primary_color"].string, summary)
+        self.assertIn(self.config._fields["custom_css"].string, summary)
+        self.assertNotIn(".card", summary)
+        self.assertEqual(self.config._get_frontend_values()["asset_version"], version)
+        self.config.action_publish()
+        self.assertFalse(self.config.draft_changes)
+        self.assertNotEqual(self.config._get_frontend_values()["asset_version"], version)
+
     def test_discard_draft_restores_active_version(self):
         self.config.write({"primary_color": "#445566", "tagline": "Draft"})
         self.config.action_discard_draft()

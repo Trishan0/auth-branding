@@ -5,11 +5,13 @@
     <t t-name="auth_branding.ColorField" owl="1">
         <div class="d-flex align-items-center ab-color-field">
             <input type="color" class="form-control form-control-sm form-control-color me-2 p-1" 
-                   t-att-value="this.color" 
+                   t-att-value="this.color" aria-label="Pick color"
                    t-att-disabled="this.props.readonly"
                    t-on-input="this.onColorInput" />
             <input type="text" class="form-control form-control-sm w-auto" 
-                   t-att-value="this.state.color" 
+                   t-att-value="this.state.color"
+                   aria-label="Hex color"
+                   t-on-blur="() => this.state.color = this.color"
                    t-att-disabled="this.props.readonly"
                    t-on-input="this.onTextInput" 
                    maxlength="7" 
@@ -106,26 +108,26 @@
         <div class="ab-preview-widget d-flex flex-column h-100">
             <div class="ab-preview-toolbar d-flex align-items-center gap-2 flex-wrap mb-3">
                 <div class="btn-group" role="group" aria-label="Preview source">
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.mode === 'draft' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('draft')" title="Preview the current editor values">Draft</button>
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.mode === 'published' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('published')" title="Preview what users currently see">Published</button>
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.mode === 'draft' ? 'true' : 'false'" t-att-class="this.state.mode === 'draft' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('draft')" title="Preview the current editor values">Draft</button>
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.mode === 'published' ? 'true' : 'false'" t-att-class="this.state.mode === 'published' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('published')" title="Preview what users currently see">Published</button>
                 </div>
                 <div class="btn-group" role="group" aria-label="Authentication page">
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.page === 'login' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('login')">Login</button>
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.page === 'signup' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('signup')">Sign Up</button>
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.page === 'reset' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('reset')">Reset</button>
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.page === 'login' ? 'true' : 'false'" t-att-class="this.state.page === 'login' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('login')">Login</button>
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.page === 'signup' ? 'true' : 'false'" t-att-class="this.state.page === 'signup' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('signup')">Sign Up</button>
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.page === 'reset' ? 'true' : 'false'" t-att-class="this.state.page === 'reset' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setPage('reset')">Reset</button>
                 </div>
                 <div class="btn-group ms-auto" role="group" aria-label="Preview device">
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.device === 'desktop' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('desktop')" title="Desktop preview" aria-label="Desktop preview">
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.device === 'desktop' ? 'true' : 'false'" t-att-class="this.state.device === 'desktop' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('desktop')" title="Desktop preview" aria-label="Desktop preview">
                         <i class="oi" data-icon="desktop_windows"/>
                     </button>
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.device === 'tablet' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('tablet')" title="Tablet preview" aria-label="Tablet preview">
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.device === 'tablet' ? 'true' : 'false'" t-att-class="this.state.device === 'tablet' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('tablet')" title="Tablet preview" aria-label="Tablet preview">
                         <i class="oi" data-icon="tablet"/>
                     </button>
-                    <button type="button" class="btn btn-sm" t-att-class="this.state.device === 'mobile' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('mobile')" title="Mobile preview" aria-label="Mobile preview">
+                    <button type="button" class="btn btn-sm" t-att-aria-pressed="this.state.device === 'mobile' ? 'true' : 'false'" t-att-class="this.state.device === 'mobile' ? 'btn-secondary' : 'btn-outline-secondary'" t-on-click="() => this.setDevice('mobile')" title="Mobile preview" aria-label="Mobile preview">
                         <i class="oi" data-icon="smartphone"/>
                     </button>
                 </div>
-                <a class="btn btn-sm btn-outline-secondary" t-att-href="this.state.iframeSrc || '#'" target="_blank" rel="noopener noreferrer" title="Open preview in a new tab" aria-label="Open preview in a new tab">
+                <a class="btn btn-sm btn-outline-secondary" t-att-href="this.savedPreviewUrl" target="_blank" rel="noopener noreferrer" title="Open saved preview in a new tab" aria-label="Open saved preview in a new tab">
                     <i class="oi" data-icon="open_in_new"/>
                 </a>
                 <a class="btn btn-sm btn-outline-secondary" t-att-href="this.livePageUrl" target="_blank" rel="noopener noreferrer" title="Open the live authentication page" aria-label="Open the live authentication page">
@@ -133,14 +135,8 @@
                 </a>
             </div>
 
-            <div class="ab-preview-status d-flex align-items-center mb-2 small text-muted">
-                <span t-if="this.state.ready &amp;&amp; this.state.mode === 'draft'"><i class="oi text-primary me-1" data-icon="edit"/>Draft preview</span>
-                <span t-elif="this.state.ready"><i class="oi text-success me-1" data-icon="check_circle"/>Published snapshot</span>
-                <span t-else=""><i class="oi oi-spin me-1" data-icon="autorenew"/>Refreshing preview</span>
-                <span class="ms-auto text-capitalize"><t t-out="this.state.device"/></span>
-            </div>
-            <div class="ab-preview-shell rounded-3">
-                <div class="ab-preview-container rounded border shadow-sm" t-att-class="'ab-device-' + this.state.device">
+            <div class="ab-preview-shell rounded-3" t-ref="this.shell">
+                <div class="ab-preview-container rounded shadow-sm" t-att-style="this.viewport.style" t-att-data-scale="this.viewport.scale" t-att-class="'ab-device-' + this.state.device">
                     <div class="ab-preview-loading" t-if="!this.state.iframeSrc">
                         <i class="oi oi-spin me-2" data-icon="autorenew"/>Preparing preview…
                     </div>
@@ -149,9 +145,19 @@
                     t-att-src="this.state.iframeSrc"
                     t-on-load="this.onIframeLoad"
                     class="ab-preview-iframe"
-                    frameborder="0"
+                    title="Authentication page preview" tabindex="-1"
                 ></iframe>
                 </div>
+            </div>
+            <div class="ab-preview-status d-flex align-items-center mt-3 small text-muted">
+                <span t-if="this.state.ready &amp;&amp; this.state.mode === 'draft'"><i class="oi text-primary me-1" data-icon="edit"/>Draft preview</span>
+                <span t-elif="this.state.ready"><i class="oi text-success me-1" data-icon="check_circle"/>Published snapshot</span>
+                <span t-else=""><i class="oi oi-spin me-1" data-icon="autorenew"/>Refreshing preview</span>
+                <span class="ms-auto me-2 ab-size"><t t-out="this.viewport.width"/> × <t t-out="this.viewport.height"/> · <t t-out="this.viewport.percent"/>%</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary ab-size-toggle"
+                        t-on-click="() => this.state.actualSize = !this.state.actualSize">
+                    <t t-if="this.state.actualSize">Fit</t><t t-else="">Actual size</t>
+                </button>
             </div>
         </div>
     </t>

@@ -208,6 +208,7 @@ class AuthBrandingConfig(models.Model):
         [
             ("solid", "Solid Color"),
             ("gradient", "Gradient"),
+            ("mesh", "Mesh Gradient"),
             ("animated_gradient", "Animated Gradient"),
             ("image", "Image"),
         ],
@@ -380,6 +381,9 @@ class AuthBrandingConfig(models.Model):
     published_at = fields.Datetime(
         related="active_version_id.published_at", string="Last Published", readonly=True
     )
+    draft_changes = fields.Char(
+        compute="_compute_has_unpublished_changes", string="Changed settings"
+    )
     has_unpublished_changes = fields.Boolean(
         compute="_compute_has_unpublished_changes", string="Unpublished Changes"
     )
@@ -390,15 +394,22 @@ class AuthBrandingConfig(models.Model):
             config.has_schedules = bool(config.schedule_ids)
 
     @api.depends(*VERSIONED_FIELDS, "active_version_id", "active_version_id.settings_snapshot")
+    @api.depends_context("lang")
     def _compute_has_unpublished_changes(self):
         for config in self:
             if not config.active_version_id:
                 config.has_unpublished_changes = True
+                config.draft_changes = _("First publication")
                 continue
-            version_values = config._get_version_values(config.active_version_id)
-            config.has_unpublished_changes = any(
-                config._values_differ(config[field_name], version_values[field_name])
-                for field_name in self.VERSIONED_FIELDS
+            published = config._get_version_values(config.active_version_id)
+            changed = [
+                name for name in self.VERSIONED_FIELDS
+                if config._values_differ(config[name], published[name])
+            ]
+            config.has_unpublished_changes = bool(changed)
+            config.draft_changes = ", ".join(
+                self._fields[name].get_description(self.env, ["string"])["string"]
+                for name in changed
             )
 
     @staticmethod
@@ -525,6 +536,7 @@ class AuthBrandingConfig(models.Model):
         values.update(
             {
                 "company_id": self.company_id.id,
+                "asset_version": self.active_version_id.id or 0,
                 "company_logo": bool(values.get("company_logo")),
                 "favicon": bool(values.get("favicon")),
                 "background_image": bool(values.get("background_image")),

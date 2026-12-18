@@ -77,6 +77,7 @@ class AuthBrandingPreset(models.Model):
         [
             ("solid", "Solid Color"),
             ("gradient", "Gradient"),
+            ("mesh", "Mesh Gradient"),
             ("animated_gradient", "Animated Gradient"),
             ("image", "Image"),
         ],
@@ -147,6 +148,8 @@ class AuthBrandingPreset(models.Model):
             "name",
             "description",
             "is_system",
+            "template",
+            "split_alignment",
             "background_type",
             "background_color",
             "gradient_start",

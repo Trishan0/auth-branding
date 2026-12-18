@@ -132,4 +132,34 @@
         <field name="button_border_radius">8</field>
         <field name="font_family">Poppins</field>
     </record>
+    <record id="preset_lagoon" model="auth.branding.preset">
+        <field name="name">Lagoon</field>
+        <field name="description">Deep teal and sea glass with a compact, centered form.</field>
+        <field name="sequence">12</field>
+        <field name="is_system" eval="True"/>
+        <field name="company_id" eval="False"/>
+        <field name="template">centered</field>
+        <field name="background_type">mesh</field>
+        <field name="gradient_start">#79E3CC</field>
+        <field name="gradient_end">#092F46</field>
+        <field name="primary_color">#00665B</field>
+        <field name="button_color">#00665B</field>
+        <field name="font_family">system-ui</field>
+        <field name="button_border_radius">12</field>
+    </record>
+    <record id="preset_mulberry" model="auth.branding.preset">
+        <field name="name">Mulberry</field>
+        <field name="description">A plum and apricot split screen with serif lettering.</field>
+        <field name="sequence">14</field>
+        <field name="is_system" eval="True"/>
+        <field name="company_id" eval="False"/>
+        <field name="template">split</field>
+        <field name="background_type">mesh</field>
+        <field name="gradient_start">#B65864</field>
+        <field name="gradient_end">#271233</field>
+        <field name="primary_color">#682455</field>
+        <field name="button_color">#682455</field>
+        <field name="font_family">Georgia</field>
+        <field name="button_border_radius">12</field>
+    </record>
 </odoo>

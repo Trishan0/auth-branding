@@ -29,6 +29,22 @@ class TestAuthBrandingController(HttpCase):
         self.assertIn("--ab-primary-rgb:", response.text)
         self.assertIn("--ab-card-rgb: 255, 255, 255", response.text)
 
+    def test_mesh_publication_and_preview(self):
+        config = self.env["auth.branding.config"]._get_or_create_config()
+        self.env.ref("auth_branding.preset_lagoon").apply_preset(config.id)
+        config.action_publish()
+        css = self.url_open("/auth_branding/theme.css").text
+        self.assertIn("--ab-mesh-start: #79E3CC", css)
+        self.assertIn("background: var(--ab-mesh)", css)
+        self.assertIn(
+            f"theme.css?company_id={config.company_id.id}&amp;v={config.active_version_id.id}",
+            self.url_open("/web/login").text,
+        )
+        self.authenticate("admin", "admin")
+        preview = self.url_open("/auth_branding/preview?mode=published")
+        self.assertIn("background: var(--ab-mesh)", preview.text)
+        self.assertIn("no-store", preview.headers["Cache-Control"])
+
     def test_invalid_image_field_returns_not_found(self):
         response = self.url_open("/auth_branding/image/not_allowed")
         self.assertEqual(response.status_code, 404)

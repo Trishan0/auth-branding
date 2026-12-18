@@ -30,14 +30,19 @@ export function contrastRatio(first, second) {
 
 export function bestReadableColor(backgrounds) {
     const candidates = ["#111827", "#FFFFFF"];
-    return candidates
+    const best = candidates
         .map((color) => ({
             color,
             score: Math.min(
                 ...backgrounds.map((background) => contrastRatio(color, background))
             ),
         }))
-        .sort((first, second) => second.score - first.score)[0].color;
+        .sort((first, second) => second.score - first.score)[0];
+    // Near middle gray even slate can miss 4.5 while pure black passes.
+    return best.score < 4.5 &&
+        backgrounds.every((bg) => contrastRatio("#000000", bg) >= 4.5)
+        ? "#000000"
+        : best.color;
 }
 
 export class AuthBrandingAccessibility extends Component {
@@ -123,8 +128,9 @@ export class AuthBrandingAccessibility extends Component {
         return `${ratio.toFixed(2)}:1`;
     }
 
-    async fixCheck(check) {
-        await this.props.record.update(check.update);
+    async fixChecks(checks) {
+        const updates = checks.filter((check) => !check.pass).map((check) => check.update);
+        await this.props.record.update(Object.assign({}, ...updates));
         this.notification.add(_t("Contrast color updated. Review it in the preview."), {
             type: "success",
         });

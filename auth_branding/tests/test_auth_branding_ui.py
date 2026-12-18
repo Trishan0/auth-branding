@@ -43,6 +43,21 @@ class TestAuthBrandingUi(HttpCase):
                     throw new Error(`Preset not applied to the record: ${colorInput.value}`);
                 }
 
+                const hex = await waitFor("div[name='primary_color'] input[type=text]");
+                hex.value = "#123456";
+                hex.dispatchEvent(new Event("input", {bubbles: true}));
+                const preview = await waitFor(".ab-preview-iframe");
+                for (let attempt = 0; attempt < 100; attempt++) {
+                    const color = preview.contentDocument?.documentElement.style
+                        .getPropertyValue("--ab-primary");
+                    if (color === "#123456") {
+                        break;
+                    }
+                    if (attempt === 99) {
+                        throw new Error("Unsaved color did not reach preview");
+                    }
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
                 (await waitFor(".o_notebook .nav-link[name='layout']")).click();
                 await waitFor(".ab-template-card.active");
 
@@ -59,6 +74,86 @@ class TestAuthBrandingUi(HttpCase):
         """ % preset.name
         self.browser_js(
             f"/odoo/auth.branding.config/{config.id}", code, login="admin", timeout=120
+        )
+
+    def test_repair_low_contrast_palette(self):
+        config = self.env["auth.branding.config"]._get_or_create_config()
+        config.write({
+            "card_background_color": "#777777", "text_color": "#777777",
+            "primary_color": "#777777", "button_color": "#000000",
+            "button_text_color": "#FFFFFF", "dark_mode": "off",
+        })
+        code = WAIT_FOR_JS + """
+            (async () => {
+                (await waitFor(".ab-design-health summary")).click();
+                (await waitFor(".ab-fix-all")).click();
+                await waitFor(".ab-design-health.is-passing");
+                (await waitFor(".o_notebook .nav-link[name='brand']")).click();
+                const hex = await waitFor("div[name='primary_color'] input[type=text]");
+                if (hex.value !== "#000000") {
+                    throw new Error("Mid-tone repair did not select black");
+                }
+                (await waitFor(".o_form_button_cancel")).click();
+                await waitFor(".ab-fix-all");
+                console.log("test successful");
+            })().catch(error => console.error(error.message));
+        """
+        self.browser_js(
+            f"/odoo/auth.branding.config/{config.id}", code, login="admin", timeout=60
+        )
+
+    def test_mesh_preview_and_published_isolation(self):
+        config = self.env["auth.branding.config"]._get_or_create_config()
+        config.write({"template": "centered", "background_type": "solid"})
+        config.action_publish()
+        self.env.ref("auth_branding.preset_lagoon").apply_preset(config.id)
+        code = WAIT_FOR_JS + """
+            (async () => {
+                const frame = await waitFor(".ab-preview-iframe[src*='mode=draft']");
+                const waitForMode = async (mode) => {
+                    for (let i = 0; i < 100; i++) {
+                        if (frame.contentDocument?.querySelector('[data-preview-mode="' + mode + '"]')
+                            && frame.contentDocument.readyState === "complete") {
+                            return;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, 50));
+                    }
+                    throw new Error("Missing preview: " + mode);
+                };
+                await waitForMode("draft");
+                if (frame.src.includes("powered_by_url=") || frame.src.includes("primary_color=")) {
+                    throw new Error("Editor data included in preview URL");
+                }
+                const background = () => frame.contentWindow.getComputedStyle(
+                    frame.contentDocument.body
+                ).backgroundImage;
+                if (!background().includes("radial-gradient")) {
+                    throw new Error("Missing mesh: " + background());
+                }
+                (await waitFor('[aria-label="Mobile preview"]')).click();
+                await waitFor('[aria-label="Mobile preview"][aria-pressed="true"]');
+                if (frame.offsetWidth !== 390) {
+                    throw new Error("Wrong mobile viewport");
+                }
+                (await waitFor(".ab-size-toggle")).click();
+                await waitFor(".ab-preview-container[data-scale='1']");
+                if (frame.getBoundingClientRect().width !== 390) {
+                    throw new Error("Actual size is still scaled");
+                }
+                document.querySelector('[aria-label="Preview source"] button:last-child').click();
+                await waitForMode("published");
+                frame.contentWindow.postMessage({
+                    type: "auth_branding:update", values: {background_type: "mesh"}
+                }, location.origin);
+                await new Promise(resolve => setTimeout(resolve, 100));
+                if (background().includes("radial-gradient")) {
+                    throw new Error("Draft leaked into published preview");
+                }
+                console.log("test successful");
+            })().catch(error => console.error(error.message));
+        """
+        self.browser_js(
+            f"/odoo/auth.branding.config/{config.id}", code, login="admin", timeout=60
         )
 
     def test_login_page_renders_without_javascript_errors(self):
