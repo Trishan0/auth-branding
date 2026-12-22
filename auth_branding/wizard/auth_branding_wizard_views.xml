@@ -33,13 +33,13 @@
                             <div class="col-lg-5">
                                 <group string="Layout &amp; Colors">
                                     <field name="template" />
-                                    <field name="split_alignment" invisible="template not in ('split', 'sidebar')" />
+                                    <field name="split_alignment" invisible="template not in ('split', 'sidebar', 'horizon', 'folio')" />
                                     <field name="primary_color" widget="auth_branding_color" />
                                     <field name="secondary_color" widget="auth_branding_color" />
                                     <field name="background_type" />
                                     <field name="background_color" widget="auth_branding_color" invisible="background_type != 'solid'" />
-                                    <field name="gradient_start" widget="auth_branding_color" invisible="background_type not in ('gradient', 'animated_gradient')" />
-                                    <field name="gradient_end" widget="auth_branding_color" invisible="background_type not in ('gradient', 'animated_gradient')" />
+                                    <field name="gradient_start" widget="auth_branding_color" invisible="background_type not in ('gradient', 'mesh', 'animated_gradient')" />
+                                    <field name="gradient_end" widget="auth_branding_color" invisible="background_type not in ('gradient', 'mesh', 'animated_gradient')" />
                                     <field name="gradient_direction" invisible="background_type != 'gradient'" />
                                     <field name="font_family" />
                                     <field name="text_color" widget="auth_branding_color" />

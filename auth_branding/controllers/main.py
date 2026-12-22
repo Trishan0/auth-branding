@@ -11,7 +11,7 @@ from markupsafe import Markup
 from odoo import fields, http
 from odoo.http import request
 
-from ..models.auth_branding_config import AuthBrandingConfig
+from ..models.auth_branding_config import LAYOUTS, AuthBrandingConfig
 
 
 class AuthBrandingController(http.Controller):
@@ -39,8 +39,8 @@ class AuthBrandingController(http.Controller):
         "to bottom right",
         "to bottom left",
     }
-    _BACKGROUND_TYPES = {"solid", "gradient", "animated_gradient", "image"}
-    _TEMPLATES = {"centered", "split", "fullbleed", "minimal", "sidebar"}
+    _BACKGROUND_TYPES = {"solid", "gradient", "mesh", "animated_gradient", "image"}
+    _TEMPLATES = {key for key, _label in LAYOUTS}
     _SPLIT_ALIGNMENTS = {"left", "right"}
     _COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
@@ -195,6 +195,12 @@ class AuthBrandingController(http.Controller):
                 f"{values['gradient_direction']}, {values['gradient_start']}, "
                 f"{values['gradient_end']});"
             )
+        if values["background_type"] == "mesh":
+            return (
+                f"--ab-mesh-start: {values['gradient_start']}; "
+                f"--ab-mesh-end: {values['gradient_end']}; "
+                "background: var(--ab-mesh);"
+            )
         if values["background_type"] == "animated_gradient":
             return (
                 "background: linear-gradient(-45deg, "
@@ -203,6 +209,7 @@ class AuthBrandingController(http.Controller):
                 "background-size: 400% 400%; "
                 "animation: abGradientAnim 15s ease infinite;"
             )
+        version = self._safe_int(self._value(config, "asset_version"))
         image_route = (
             "/auth_branding/preview/image/"
             if self._value(config, "preview_mode") == "draft"
@@ -210,7 +217,7 @@ class AuthBrandingController(http.Controller):
         )
         return (
             f"background: url('{image_route}background_image?company_id="
-            f"{values['company_id']}') no-repeat center center fixed; "
+            f"{values['company_id']}&v={version}') no-repeat center center fixed; "
             "background-size: cover;"
         )
 
@@ -397,6 +404,7 @@ body.ab-template-sidebar .ab-split-aside {{
             "privacy_label": self._safe_text(
                 kwargs.get("privacy_label", config.privacy_label), 200
             ) or "Privacy Policy",
+            "asset_version": config.active_version_id.id or 0,
             "is_preview": True,
             "preview_mode": kwargs.get("preview_mode", "draft"),
         }
@@ -452,6 +460,9 @@ body.ab-template-sidebar .ab-split-aside {{
             preview_values = config._get_frontend_values()
         else:
             preview_values = kwargs
+            if kwargs.get("embedded") == "1":
+                # The editor owns the removable style block in embedded drafts.
+                preview_values["custom_css"] = ""
         preview_values["preview_mode"] = preview_mode
         ab_config = self._build_preview_config(config, preview_values)
         page = page if page in self._ALLOWED_PAGES else "login"
@@ -480,7 +491,8 @@ body.ab-template-sidebar .ab-split-aside {{
         }
         template = self._ALLOWED_PAGES.get(page, self._ALLOWED_PAGES["login"])
         response = request.render(template, qcontext)
-        response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["Content-Security-Policy"] = "frame-ancestors 'self'; form-action 'none'"
         return response
 
     @http.route(

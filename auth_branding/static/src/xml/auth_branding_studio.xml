@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="auth_branding.StudioControls">
+        <div class="ab-controls d-flex gap-1 align-items-center flex-wrap"
+             t-att-data-theme="this.state.theme"
+             t-att-class="{'is-full': this.state.full, 'is-collapsed': this.state.collapsed}">
+            <button type="button" class="btn ab-undo" title="Undo design change" aria-label="Undo design change"
+                    t-att-disabled="!this.state.undo || this.state.busy" t-on-click="() => this.step(false)">
+                <i class="oi" data-icon="undo"/>
+            </button>
+            <button type="button" class="btn ab-redo" title="Redo design change" aria-label="Redo design change"
+                    t-att-disabled="!this.state.redo || this.state.busy" t-on-click="() => this.step(true)">
+                <i class="oi" data-icon="redo"/>
+            </button>
+            <select class="form-select w-auto" aria-label="Editor appearance" t-on-change="this.setTheme">
+                <option value="auto" t-att-selected="this.state.theme === 'auto'">Odoo theme</option>
+                <option value="light" t-att-selected="this.state.theme === 'light'">Light</option>
+                <option value="dark" t-att-selected="this.state.theme === 'dark'">Dark</option>
+            </select>
+            <button type="button" class="btn ab-sidebar-toggle" aria-label="Toggle editor panel" title="Toggle editor panel"
+                    t-att-aria-expanded="this.state.collapsed ? 'false' : 'true'"
+                    t-on-click="() => this.state.collapsed = !this.state.collapsed">
+                <i class="oi" data-icon="dock_to_left"/>
+            </button>
+            <button type="button" class="btn ab-full-toggle" title="Full screen" aria-label="Full screen"
+                    t-att-aria-pressed="this.state.full ? 'true' : 'false'"
+                    t-on-click="() => this.state.full = !this.state.full">
+                <i class="oi" t-att-data-icon="this.state.full ? 'fullscreen_exit' : 'fullscreen'"/>
+            </button>
+        </div>
+    </t>
+</templates>

@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://www.odoo.com/documentation/20.0/"><img src="https://img.shields.io/badge/Odoo-20.0-714B67?style=for-the-badge&amp;logo=odoo&amp;logoColor=white" alt="Odoo 20" /></a>
-  <img src="https://img.shields.io/badge/Module-20.0.3.0.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.0.0" />
+  <img src="https://img.shields.io/badge/Module-20.0.3.2.0-5B5BD6?style=for-the-badge" alt="Module version 20.0.3.2.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-LGPL--3-2563EB?style=for-the-badge" alt="LGPL-3 license" /></a>
   <img src="https://img.shields.io/badge/Status-Beta-F59E0B?style=for-the-badge" alt="Beta status" />
 </p>
@@ -41,12 +41,16 @@ The login page is often the first—and most frequently repeated—touchpoint be
 
 ## 🖥️ Product tour
 
+[Horizon](docs/previews/studio-login.png) · [Mobile](docs/previews/studio-mobile.png) · [Folio](docs/previews/studio-folio.png) · [Dark editor](docs/previews/studio-compare.png) · [Password reset](docs/previews/after-reset.png) · [Lagoon draft](docs/previews/after-draft.png)
+
+Open [the comparison gallery](docs/previews/index.html) locally to compare the original and updated layouts. The screenshots use a fictional Northstar workspace on Odoo 20.
+
 ### A visual studio with the result beside you
 
 Edit identity, layout, colors, backgrounds, content, and advanced presentation settings while the authentication page updates in the responsive preview.
 
 <p align="center">
-  <img src="auth_branding/static/description/Screenshot-02.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
+  <img src="docs/previews/studio-editor.png" alt="Auth Branding visual editor with split-screen live preview" width="100%" />
 </p>
 
 <p align="center"><em>Build the page on the left and inspect the user experience on the right.</em></p>
@@ -84,7 +88,7 @@ The public authentication pages read only from the active published version. A d
 
 ### Brand Studio
 
-- Five responsive layouts: **Centered**, **Split Screen**, **Full Bleed**, **Minimal**, and **Sidebar**.
+- Seven layouts include **Horizon**, **Folio**, **Centered**, **Split Screen**, **Full Bleed**, **Minimal**, and **Sidebar**.
 - Sticky preview with **desktop, tablet, and mobile** viewport controls.
 - Instant switching between **Login, Sign Up, and Reset Password** pages.
 - **Draft versus Published** comparison from the same preview toolbar.
@@ -96,7 +100,7 @@ The public authentication pages read only from the active published version. A d
 
 - Company logo, favicon, tagline, page titles, and welcome messages.
 - Primary, secondary, text, card, background, and button color controls.
-- Solid, gradient, animated-gradient, and image backgrounds.
+- Solid, linear gradient, mesh gradient, animated gradient, and image backgrounds.
 - Split alignment, glassmorphism, blur, opacity, and border-radius controls.
 - Curated typography choices with system-font fallback.
 - Light, dark, or device-controlled appearance.
@@ -104,9 +108,9 @@ The public authentication pages read only from the active published version. A d
 
 ### Presets and guided setup
 
-Start from eight professionally configured themes:
+Search twelve built-in themes or filter by split layouts, single cards, and your own company themes.
 
-`Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern`
+`Dawn` · `Atelier` · `Corporate Blue` · `Sunset Warm` · `Ocean Breeze` · `Dark Elegance` · `Minimal White` · `Nature Green` · `Berry Purple` · `Slate Modern` · `Lagoon` · `Mulberry`
 
 - Three-step **Quick Setup** for identity, style, and review.
 - Automatic primary and secondary color suggestions from an uploaded logo.
@@ -238,7 +242,7 @@ Frontend tests are registered in `web.assets_unit_tests`. Open `/web/tests` in a
 Recommended browser verification:
 
 - Login, signup, and password-reset pages.
-- All five layouts at desktop, tablet, and mobile sizes.
+- All seven layouts at desktop, tablet, and mobile sizes.
 - Light, automatic, and dark modes—including browser autofill.
 - Left/right Split and Sidebar alignment.
 - Draft isolation, scheduled release, rollback, and asset caching.
@@ -278,6 +282,24 @@ Yes. Export a versioned JSON package, import it into the destination database as
 </details>
 
 ## 🗺️ Release highlights
+
+### 20.0.3.2.0
+
+- Select **Full screen** to expand the workspace. Hide the editor panel to inspect a larger preview. Press Escape to leave full screen.
+- Choose **Light**, **Dark**, or **Odoo theme** for the editor. This browser preference leaves the published page unchanged.
+- Use **Compare** to drag the boundary between the published page on the left and the draft on the right. The slider also accepts arrow keys. Zoom from 20% to 200% or select **Fit**.
+- Undo and redo up to 40 design changes in the current unsaved draft. Continuous color changes are grouped. Saving, discarding or leaving the record clears history. File uploads are excluded.
+- Try **Dawn** for the illustrated Horizon layout. **Atelier** uses Folio with a gradient until you choose **Background → Image** and upload your own photo. The sample screenshot uses Odoo's website demo photo `peak.jpg`. The preset includes no photo.
+
+### 20.0.3.1.0
+
+- Choose **Lagoon** or **Mulberry** to start with a static mesh. Adjust the two gradient colors and primary color to tune the blend.
+- Switch between **Fit** and **Actual size** to inspect the desktop, tablet and phone layouts. The embedded draft follows unsaved edits. The new-tab link opens the last saved preview. Save uploaded images before inspecting them.
+- Open **Design health** to repair individual colors or all failing pairs together. The checks use solid surfaces. Inspect glass effects, custom CSS and background images separately.
+- Review changed setting names above the editor before publishing. Each publication gets new asset URLs so returning users receive the current theme.
+- Embedded previews keep draft copy and links out of the URL. Preview forms cannot submit.
+
+See the [roadmap](ROADMAP.md) for the initial audit and future work.
 
 ### 20.0.3.0.0
 

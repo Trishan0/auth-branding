@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Studio · Odoo 20</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto;padding:clamp(16px,3vw,48px);max-width:1580px;background:#f5f4fa;color:#282238;font:15px system-ui}
+header,nav {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header {justify-content:space-between;margin-bottom:22px}
+h1 {margin:0 0 4px;letter-spacing:-.04em;font-size:28px}
+p {margin:0;color:#605972}
+button {cursor:pointer;font:inherit;font-weight:550;background:white;color:inherit;border:1px solid #dedce9;border-radius:10px;padding:10px 15px}
+button[aria-pressed=true] {background:#584681;color:white}
+main {display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+figure {flex:1 1 min(440px,100%);margin:0;min-width:0}
+figcaption {font-weight:600;margin:8px 0 12px;text-align:center}
+img {display:block;width:100%;border-radius:14px;box-shadow:0 6px 30px #28195914}
+.mobile {max-width:390px}
+</style>
+<header><div><h1>Brand Studio</h1><p>Odoo 20 · Sample company · Select an image for full size</p></div>
+<nav aria-label="Screen"><button value="editor">Studio</button><button value="compare">Compare</button><button value="wide">Full screen</button><button value="horizon">Horizon</button><button value="phone">Phone</button><button value="folio">Folio</button><button value="studio">Earlier editor</button><button value="login">Sign in</button><button value="mobile">Mobile</button><button value="draft">Lagoon draft</button><button value="reset">Password reset</button></nav></header>
+<main></main>
+<script>
+const buttons = document.querySelectorAll('button');
+function show(selected) {
+  for (const button of buttons) button.setAttribute('aria-pressed',button === selected);
+  const screen = selected.value;
+  const current = ['editor','compare','wide','horizon','phone','folio'].includes(screen);
+  const file = ({horizon: 'login', phone: 'mobile'})[screen] || screen;
+  const versions = current ? ['studio'] : ['draft','reset'].includes(screen) ? ['after'] : ['before','after'];
+  document.querySelector('main').replaceChildren(...versions.map(version => {
+    const figure = document.createElement('figure');
+    if (['mobile', 'phone'].includes(screen)) figure.className = 'mobile';
+    const label = document.createElement('figcaption');
+    label.textContent = current ? selected.textContent : version === 'after' ? 'Redesign' : 'Before';
+    const link = document.createElement('a');
+    const img = new Image();
+    img.src = link.href = version + '-' + file + '.png';
+    img.alt = selected.textContent + ' · ' + label.textContent;
+    link.append(img);
+    figure.append(label,link);
+    return figure;
+  }));
+}
+for (const button of buttons) button.onclick = () => show(button);
+show(buttons[0]);
+</script>
+</html>

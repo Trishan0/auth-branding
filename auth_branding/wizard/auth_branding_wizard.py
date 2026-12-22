@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 
+from ..models.auth_branding_config import LAYOUTS
 from ..models.auth_branding_color_utils import extract_logo_palette
 
 
@@ -35,13 +36,7 @@ class AuthBrandingWizard(models.TransientModel):
     suggested_secondary_color = fields.Char(readonly=True)
 
     template = fields.Selection(
-        [
-            ("centered", "Centered Card"),
-            ("split", "Split Screen"),
-            ("fullbleed", "Full Bleed Background"),
-            ("minimal", "Minimal"),
-            ("sidebar", "Sidebar"),
-        ],
+        LAYOUTS,
         default="centered",
         required=True,
     )
@@ -55,6 +50,7 @@ class AuthBrandingWizard(models.TransientModel):
         [
             ("solid", "Solid Color"),
             ("gradient", "Gradient"),
+            ("mesh", "Mesh Gradient"),
             ("animated_gradient", "Animated Gradient"),
             ("image", "Image"),
         ],

@@ -13,6 +13,7 @@ test("contrast ratio follows WCAG reference values", () => {
 });
 
 test("readable color helper selects the strongest neutral", () => {
+    expect(bestReadableColor(["#777777"])).toBe("#000000");
     expect(bestReadableColor(["#FFFFFF"])).toBe("#111827");
     expect(bestReadableColor(["#111827"])).toBe("#FFFFFF");
     expect(

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 07:44+0000\n"
-"PO-Revision-Date: 2026-10-07 07:44+0000\n"
+"POT-Creation-Date: 2026-12-18 16:19+0000\n"
+"PO-Revision-Date: 2026-12-18 16:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -76,16 +76,7 @@ msgstr ""
 
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid ""
-"<i class=\"oi me-2\" data-icon=\"check_circle\" title=\"Published\"/>\n"
-"                        <span>Published and up to date.</span>"
-msgstr ""
-
-#. module: auth_branding
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid ""
-"<i class=\"oi me-2\" data-icon=\"edit\" title=\"Draft\"/>\n"
-"                        <span>This is a draft. Publish when you are ready to update the live authentication pages.</span>"
+msgid "<i class=\"oi ab-studio-icon\" data-icon=\"palette\" title=\"Brand Studio\"/>"
 msgstr ""
 
 #. module: auth_branding
@@ -96,8 +87,30 @@ msgid ""
 msgstr ""
 
 #. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid ""
+"<i class=\"oi\" data-icon=\"check_circle\" title=\"Published\"/>\n"
+"                            Published"
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "<i class=\"oi\" data-icon=\"settings\" title=\"Tools\"/> Theme tools"
+msgstr ""
+
+#. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_schedule_view_form
 msgid "<strong>Publishing failed.</strong>"
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "<strong>Unpublished changes</strong>"
+msgstr ""
+
+#. module: auth_branding
+#: model:auth.branding.preset,description:auth_branding.preset_mulberry
+msgid "A plum and apricot split screen with serif lettering."
 msgstr ""
 
 #. module: auth_branding
@@ -134,8 +147,20 @@ msgid "Active"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Actual size"
+msgstr ""
+
+#. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
 msgid "Advanced"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "All themes"
 msgstr ""
 
 #. module: auth_branding
@@ -148,6 +173,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_config__dark_mode__off
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__dark_mode__off
 msgid "Always Light"
+msgstr ""
+
+#. module: auth_branding
+#: model:auth.branding.preset,description:auth_branding.preset_folio
+msgid "An inset panel for your studio photography."
 msgstr ""
 
 #. module: auth_branding
@@ -165,13 +195,6 @@ msgstr ""
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_import_wizard_view_form
 msgid "Apply as Draft"
-msgstr ""
-
-#. module: auth_branding
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid ""
-"Applying a theme updates the preview first. Save only when you are happy "
-"with it."
 msgstr ""
 
 #. module: auth_branding
@@ -205,6 +228,11 @@ msgid "Asset %(field)s must be base64 text."
 msgstr ""
 
 #. module: auth_branding
+#: model:auth.branding.preset,name:auth_branding.preset_folio
+msgid "Atelier"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.module.module,shortdesc:base.module_auth_branding
 msgid "Auth Branding"
 msgstr ""
@@ -212,11 +240,6 @@ msgstr ""
 #. module: auth_branding
 #: model:ir.actions.server,name:auth_branding.ir_cron_publish_scheduled_branding_ir_actions_server
 msgid "Auth Branding: Publish Scheduled Snapshots"
-msgstr ""
-
-#. module: auth_branding
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid "Authentication Brand Studio"
 msgstr ""
 
 #. module: auth_branding
@@ -261,6 +284,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
 msgid "Authentication page"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Authentication page preview"
 msgstr ""
 
 #. module: auth_branding
@@ -341,6 +370,11 @@ msgid "Brand Palette"
 msgstr ""
 
 #. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "Brand Studio"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_import_wizard__import_file
 msgid "Branding JSON File"
 msgstr ""
@@ -381,12 +415,6 @@ msgstr ""
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_wizard_view_form
 msgid "Bring in your brand"
-msgstr ""
-
-#. module: auth_branding
-#. odoo-javascript
-#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
-msgid "Built in"
 msgstr ""
 
 #. module: auth_branding
@@ -501,15 +529,21 @@ msgid "Centered Card"
 msgstr ""
 
 #. module: auth_branding
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_import_wizard_view_form
-msgid ""
-"Choose a JSON file exported by Auth Branding. The import becomes a draft, so"
-" your live login page stays unchanged until you publish."
+#: model:ir.model.fields,field_description:auth_branding.field_auth_branding_config__draft_changes
+msgid "Changed settings"
 msgstr ""
 
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid "Choose a starting point"
+msgid ""
+"Choose Image under Background and upload a photo to fill the inset panel."
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_import_wizard_view_form
+msgid ""
+"Choose a JSON file exported by Auth Branding. The import becomes a draft, so"
+" your live login page stays unchanged until you publish."
 msgstr ""
 
 #. module: auth_branding
@@ -541,6 +575,18 @@ msgstr ""
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.login_layout_branding
 msgid "Company logo"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Compare"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Compare published and draft"
 msgstr ""
 
 #. module: auth_branding
@@ -668,6 +714,12 @@ msgid "Customize your login, signup and password reset pages"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Dark"
+msgstr ""
+
+#. module: auth_branding
 #: model:auth.branding.preset,name:auth_branding.preset_dark_elegance
 msgid "Dark Elegance"
 msgstr ""
@@ -681,6 +733,16 @@ msgstr ""
 #. module: auth_branding
 #: model:auth.branding.preset,description:auth_branding.preset_dark_elegance
 msgid "Dark glass styling with restrained gold accents."
+msgstr ""
+
+#. module: auth_branding
+#: model:auth.branding.preset,name:auth_branding.preset_horizon
+msgid "Dawn"
+msgstr ""
+
+#. module: auth_branding
+#: model:auth.branding.preset,description:auth_branding.preset_lagoon
+msgid "Deep teal and sea glass with a compact, centered form."
 msgstr ""
 
 #. module: auth_branding
@@ -765,8 +827,9 @@ msgid "Draft saved"
 msgstr ""
 
 #. module: auth_branding
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
-msgid "Editing the sign-in experience for"
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Editor appearance"
 msgstr ""
 
 #. module: auth_branding
@@ -813,9 +876,36 @@ msgid "Filename"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-python
+#: code:addons/auth_branding/models/auth_branding_config.py:0
+msgid "First publication"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Fit"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_accessibility.xml:0
+msgid "Fix all failing colors"
+msgstr ""
+
+#. module: auth_branding
 #. odoo-javascript
 #: code:addons/auth_branding/static/src/xml/auth_branding_accessibility.xml:0
 msgid "Fix contrast"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_config__template__folio
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__template__folio
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_wizard__template__folio
+msgid "Folio"
 msgstr ""
 
 #. module: auth_branding
@@ -857,6 +947,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__template__fullbleed
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_wizard__template__fullbleed
 msgid "Full Bleed Background"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Full screen"
 msgstr ""
 
 #. module: auth_branding
@@ -923,6 +1019,12 @@ msgid "Has Schedules"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Hex color"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_preset__hide_social_labels
 msgid "Hide Social Labels"
 msgstr ""
@@ -930,6 +1032,15 @@ msgstr ""
 #. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_config__hide_social_labels
 msgid "Hide Social Login Labels"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_config__template__horizon
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__template__horizon
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_wizard__template__horizon
+msgid "Horizon"
 msgstr ""
 
 #. module: auth_branding
@@ -1036,6 +1147,11 @@ msgid "Is System"
 msgstr ""
 
 #. module: auth_branding
+#: model:auth.branding.preset,name:auth_branding.preset_lagoon
+msgid "Lagoon"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_config__published_at
 msgid "Last Published"
 msgstr ""
@@ -1072,6 +1188,11 @@ msgid "Lato"
 msgstr ""
 
 #. module: auth_branding
+#: model:auth.branding.preset,description:auth_branding.preset_horizon
+msgid "Layered hills and a warm sunrise."
+msgstr ""
+
+#. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
 msgid "Layout"
 msgstr ""
@@ -1084,6 +1205,12 @@ msgstr ""
 #. module: auth_branding
 #: model:ir.model.fields,help:auth_branding.field_auth_branding_preset__company_id
 msgid "Leave empty to make this preset available to every company."
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Light"
 msgstr ""
 
 #. module: auth_branding
@@ -1167,6 +1294,13 @@ msgid "Manage Databases"
 msgstr ""
 
 #. module: auth_branding
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_config__background_type__mesh
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__background_type__mesh
+#: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_wizard__background_type__mesh
+msgid "Mesh Gradient"
+msgstr ""
+
+#. module: auth_branding
 #. odoo-javascript
 #: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_config__template__minimal
@@ -1187,6 +1321,17 @@ msgid "Mobile preview"
 msgstr ""
 
 #. module: auth_branding
+#: model:auth.branding.preset,name:auth_branding.preset_mulberry
+msgid "Mulberry"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "My themes"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_preset__name
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_schedule__name
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_version__name
@@ -1196,6 +1341,12 @@ msgstr ""
 #. module: auth_branding
 #: model:auth.branding.preset,name:auth_branding.preset_nature_green
 msgid "Nature Green"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "No matching themes. Try another search or category."
 msgstr ""
 
 #. module: auth_branding
@@ -1214,6 +1365,12 @@ msgid "Odoo Links"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Odoo theme"
+msgstr ""
+
+#. module: auth_branding
 #. odoo-python
 #: code:addons/auth_branding/models/auth_branding_schedule.py:0
 msgid "Only a pending publish can be cancelled."
@@ -1229,7 +1386,7 @@ msgstr ""
 #. module: auth_branding
 #. odoo-javascript
 #: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
-msgid "Open preview in a new tab"
+msgid "Open saved preview in a new tab"
 msgstr ""
 
 #. module: auth_branding
@@ -1301,6 +1458,12 @@ msgstr ""
 #. module: auth_branding
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_schedule__state__pending
 msgid "Pending"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Pick color"
 msgstr ""
 
 #. module: auth_branding
@@ -1464,7 +1627,25 @@ msgstr ""
 #. module: auth_branding
 #. odoo-javascript
 #: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Published share of preview"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
 msgid "Published snapshot"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Published version"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Published ↔ Draft"
 msgstr ""
 
 #. module: auth_branding
@@ -1490,8 +1671,22 @@ msgid "Quiet, spacious and neutral for a distraction-free sign in."
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_accessibility.xml:0
+msgid ""
+"Ratios use the solid card color. Check translucent areas against the "
+"background in preview."
+msgstr ""
+
+#. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_wizard_view_form
 msgid "Ready to apply"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Redo design change"
 msgstr ""
 
 #. module: auth_branding
@@ -1640,7 +1835,6 @@ msgstr ""
 
 #. module: auth_branding
 #: model:ir.actions.act_window,name:auth_branding.action_auth_branding_preset_wizard
-#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_preset_wizard_view_form
 msgid "Save Current Theme"
 msgstr ""
@@ -1653,6 +1847,11 @@ msgstr ""
 #. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_preset_wizard_view_form
 msgid "Save Theme"
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "Save theme"
 msgstr ""
 
 #. module: auth_branding
@@ -1709,6 +1908,12 @@ msgid "Schedules"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "Search themes"
+msgstr ""
+
+#. module: auth_branding
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_config__secondary_color
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_preset__secondary_color
 #: model:ir.model.fields,field_description:auth_branding.field_auth_branding_wizard__secondary_color
@@ -1719,6 +1924,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/auth_branding/models/auth_branding_config.py:0
 msgid "Section reset"
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "Select a theme to try it in your draft."
 msgstr ""
 
 #. module: auth_branding
@@ -1823,6 +2033,12 @@ msgid "Signup Welcome Title"
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "Single card"
+msgstr ""
+
+#. module: auth_branding
 #: model:auth.branding.preset,name:auth_branding.preset_slate_modern
 msgid "Slate Modern"
 msgstr ""
@@ -1875,6 +2091,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_preset__template__split
 #: model:ir.model.fields.selection,name:auth_branding.selection__auth_branding_wizard__template__split
 msgid "Split Screen"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "Split layouts"
 msgstr ""
 
 #. module: auth_branding
@@ -2077,8 +2299,19 @@ msgstr ""
 
 #. module: auth_branding
 #. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preset_gallery.xml:0
+msgid "Theme category"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
 #: code:addons/auth_branding/static/src/js/auth_branding_preset_gallery.js:0
 msgid "Theme deleted"
+msgstr ""
+
+#. module: auth_branding
+#: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_config_view_form
+msgid "Theme library"
 msgstr ""
 
 #. module: auth_branding
@@ -2111,8 +2344,20 @@ msgid "This version belongs to another configuration."
 msgstr ""
 
 #. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Toggle editor panel"
+msgstr ""
+
+#. module: auth_branding
 #: model_terms:ir.ui.view,arch_db:auth_branding.auth_branding_preset_wizard_view_form
 msgid "Turn these visual settings into a reusable theme"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_studio.xml:0
+msgid "Undo design change"
 msgstr ""
 
 #. module: auth_branding
@@ -2180,6 +2425,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/auth_branding/models/auth_branding_config.py:0
 msgid "Your changes are saved but are not published yet."
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Zoom in"
+msgstr ""
+
+#. module: auth_branding
+#. odoo-javascript
+#: code:addons/auth_branding/static/src/xml/auth_branding_preview.xml:0
+msgid "Zoom out"
 msgstr ""
 
 #. module: auth_branding

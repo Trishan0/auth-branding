@@ -12,15 +12,14 @@
                 t-set="ab"
                 t-value="ab_preview if ab_preview else request.env['auth.branding.config']._get_request_config(company_id=request.params.get('company_id'))._get_frontend_values()"
             />
-            <t t-set="ab_is_dict" t-value="True" />
             <t
                 t-set="ab_company_id"
-                t-value="ab.get('company_id') if ab_is_dict else ab.company_id.id"
+                t-value="ab.get('company_id')"
             />
-            <t t-set="ab_template" t-value="ab.get('template') if ab_is_dict else ab.template" />
-            <t t-set="ab_glassmorphism" t-value="ab.get('glassmorphism') if ab_is_dict else ab.glassmorphism" />
-            <t t-set="ab_split_alignment" t-value="ab.get('split_alignment') if ab_is_dict else ab.split_alignment" />
-            <t t-set="ab_bg_type" t-value="ab.get('background_type') if ab_is_dict else ab.background_type" />
+            <t t-set="ab_template" t-value="ab.get('template')" />
+            <t t-set="ab_glassmorphism" t-value="ab.get('glassmorphism')" />
+            <t t-set="ab_split_alignment" t-value="ab.get('split_alignment')" />
+            <t t-set="ab_bg_type" t-value="ab.get('background_type')" />
             <t t-set="ab_dark_mode" t-value="ab.get('dark_mode') or 'off'" />
             <t t-set="ab_preview_mode" t-value="ab.get('preview_mode') if ab_preview else False" />
             <t
@@ -41,11 +40,11 @@
             />
             <t
                 t-set="ab_x_icon"
-                t-value="('%sfavicon?company_id=%s' % (ab_image_route, ab_company_id)) if ab.get('favicon') else '/web/static/img/favicon.ico'"
+                t-value="('%sfavicon?company_id=%s&amp;v=%s' % (ab_image_route, ab_company_id, ab.get('asset_version', 0))) if ab.get('favicon') else '/web/static/img/favicon.ico'"
             />
             <t
                 t-set="ab_body_classname"
-                t-value="'ab-template-' + ab_template + (' ab-glass' if ab_glassmorphism else '') + (' ab-split-right' if ab_split_alignment == 'right' else '') + (' ab-bg-animated' if ab_bg_type == 'animated_gradient' else '') + (' ab-bg-image' if ab_bg_type == 'image' else '') + ' ab-social-' + (ab.get('social_button_style') or 'rounded') + (' ab-social-hide-labels' if ab.get('hide_social_labels') else '') + ' ab-dark-' + ab_dark_mode"
+                t-value="'ab-template-' + ab_template + (' ab-template-split' if ab_template in ('horizon', 'folio') else '') + (' ab-glass' if ab_glassmorphism else '') + (' ab-split-right' if ab_split_alignment == 'right' else '') + (' ab-bg-animated' if ab_bg_type == 'animated_gradient' else '') + (' ab-bg-image' if ab_bg_type == 'image' else '') + (' ab-bg-mesh' if ab_bg_type == 'mesh' else '') + ' ab-social-' + (ab.get('social_button_style') or 'rounded') + (' ab-social-hide-labels' if ab.get('hide_social_labels') else '') + ' ab-dark-' + ab_dark_mode"
             />
         </xpath>
         <xpath expr="//t[@t-call='web.frontend_layout']" position="attributes">
@@ -56,21 +55,21 @@
         </xpath>
 
         <xpath expr="//div[hasclass('container')]" position="before">
-            <t t-set="ab_has_logo" t-value="ab.get('company_logo') if ab_is_dict else bool(ab.company_logo)" />
-            <t t-set="ab_tagline" t-value="ab.get('tagline') if ab_is_dict else ab.tagline" />
-            <t t-set="ab_is_preview" t-value="ab.get('is_preview') if ab_is_dict else False" />
+            <t t-set="ab_has_logo" t-value="ab.get('company_logo')" />
+            <t t-set="ab_tagline" t-value="ab.get('tagline')" />
+            <t t-set="ab_is_preview" t-value="ab.get('is_preview')" />
 
-            <t t-set="ab_show_manage_databases" t-value="ab.get('show_manage_databases') if ab_is_dict else ab.show_manage_databases" />
-            <t t-set="ab_show_powered_by_odoo" t-value="ab.get('show_powered_by_odoo') if ab_is_dict else ab.show_powered_by_odoo" />
+            <t t-set="ab_show_manage_databases" t-value="ab.get('show_manage_databases')" />
+            <t t-set="ab_show_powered_by_odoo" t-value="ab.get('show_powered_by_odoo')" />
 
             <!-- Custom Content Variables -->
             <t t-set="ab_welcome_title" t-value="ab.get('signup_welcome_title') if ab_page == 'signup' else (ab.get('reset_welcome_title') if ab_page == 'reset' else ab.get('login_welcome_title'))" />
             <t t-set="ab_welcome_subtitle" t-value="ab.get('signup_welcome_subtitle') if ab_page == 'signup' else (ab.get('reset_welcome_subtitle') if ab_page == 'reset' else ab.get('login_welcome_subtitle'))" />
             <t t-set="ab_terms_url" t-value="ab.get('terms_url')" />
             <t t-set="ab_privacy_url" t-value="ab.get('privacy_url')" />
-            <t t-set="ab_terms_label" t-value="ab.get('terms_label') if ab_is_dict else ab.terms_label" />
-            <t t-set="ab_privacy_label" t-value="ab.get('privacy_label') if ab_is_dict else ab.privacy_label" />
-            <t t-set="ab_custom_footer_text" t-value="ab.get('custom_footer_text') if ab_is_dict else ab.custom_footer_text" />
+            <t t-set="ab_terms_label" t-value="ab.get('terms_label')" />
+            <t t-set="ab_privacy_label" t-value="ab.get('privacy_label')" />
+            <t t-set="ab_custom_footer_text" t-value="ab.get('custom_footer_text')" />
             <t t-set="ab_powered_by_text" t-value="ab.get('powered_by_text') or 'Powered by Odoo'" />
             <t t-set="ab_powered_by_url" t-value="ab.get('powered_by_url') or 'https://www.odoo.com'" />
             <t t-set="ab_show_loading" t-value="ab.get('show_loading_animation')" />
@@ -78,7 +77,7 @@
 
             <!-- Inject Dynamic CSS or Link -->
             <style t-if="ab_is_preview" t-out="ab.get('inline_style', '')" />
-            <link t-else="" rel="stylesheet" t-attf-href="/auth_branding/theme.css?company_id={{ab_company_id}}" />
+            <link t-else="" rel="stylesheet" t-attf-href="/auth_branding/theme.css?company_id={{ab_company_id}}&amp;v={{ab.get('asset_version', 0)}}" />
             <span
                 t-if="ab_is_preview"
                 data-auth-branding-preview="1"
@@ -95,7 +94,7 @@
                 <span class="ab-loader-spinner" />
                 <span class="ab-loader-progress" />
                 <t t-if="ab_has_logo">
-                    <img t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}" alt="" class="ab-loader-logo" />
+                    <img t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}&amp;v=#{ab.get('asset_version', 0)}" alt="" class="ab-loader-logo" />
                 </t>
                 <span t-else="" class="ab-loader-pulse" />
             </div>
@@ -103,15 +102,24 @@
             <!-- Background Overlay (for fullbleed templates and images) -->
             <div
                 class="ab-background-overlay"
-                t-att-style="'opacity: ' + str(ab.get('background_overlay_opacity') if ab_is_dict else ab.background_overlay_opacity)"
+                t-att-style="'opacity: ' + str(ab.get('background_overlay_opacity'))"
             />
 
             <!-- Split Aside Branding Panel (only used in split template) -->
-            <div class="ab-split-aside" t-if="ab_template in ('split', 'sidebar')">
+            <div class="ab-split-aside" t-if="ab_template in ('split', 'sidebar', 'horizon', 'folio')">
+                <div t-if="ab_template == 'horizon'" class="ab-sun" aria-hidden="true"/>
+                <svg t-if="ab_template == 'horizon'" class="ab-landscape" aria-hidden="true"
+                     viewBox="0 0 800 640" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 330 Q130 245 275 350 T540 362 Q680 255 800 287 V640 H0Z" fill="var(--ab-primary)" opacity=".42"/>
+                    <path d="M0 392 Q110 421 292 345 T615 392 Q710 451 800 418 V640 H0Z" fill="var(--ab-primary)" opacity=".70"/>
+                    <path d="M0 470 Q115 528 310 439 T630 425 L800 358 V640 H0Z" fill="var(--ab-primary)"/>
+                    <path d="M0 417 Q90 410 240 485 T555 540 Q700 496 800 513 V640 H0Z" fill="#101d36" opacity=".42"/>
+                    <path d="M0 575 Q235 615 490 517 T800 480 V640 H0Z" fill="#0b172c" opacity=".65"/>
+                </svg>
                 <div class="ab-branding-content">
                     <t t-if="ab_has_logo">
                         <img
-                            t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}#{'&amp;dbname='+db if db else ''}"
+                            t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}&amp;v=#{ab.get('asset_version', 0)}#{'&amp;dbname='+db if db else ''}"
                             alt="Company logo"
                             class="ab-logo"
                         />
@@ -136,10 +144,10 @@
             <!-- Center Header inside the card -->
             <div
                 t-if="ab_has_logo or ab_tagline or ab_is_preview or not res_company.uses_default_logo"
-                t-attf-class="text-center pb-3 border-bottom mb-4 ab-card-header #{'d-none' if ab_template in ('split', 'sidebar') else ''}">
+                t-attf-class="text-center pb-3 border-bottom mb-4 ab-card-header #{'d-none' if ab_template in ('split', 'sidebar', 'horizon', 'folio') else ''}">
                 <t t-if="ab_has_logo">
                     <img
-                        t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}#{'&amp;dbname='+db if db else ''}"
+                        t-attf-src="#{ab_image_route}company_logo?company_id=#{ab_company_id}&amp;v=#{ab.get('asset_version', 0)}#{'&amp;dbname='+db if db else ''}"
                         alt="Company logo"
                         class="ab-logo"
                     />

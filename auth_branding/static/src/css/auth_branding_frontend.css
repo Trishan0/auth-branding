@@ -2,8 +2,26 @@
 
 body[class*="ab-template-"] {
     min-height: 100vh;
+    min-height: 100dvh;
     font-family: var(--ab-font);
     color: var(--ab-text-color);
+}
+
+body[class*="ab-template-"] :is(.ab-welcome-block, .ab-tagline, .ab-branding-content) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+body[class*="ab-template-"] .ab-welcome-block [data-ab-text="login_welcome_title"] {
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 1.85rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+@media (max-width: 575px) {
+    body[class*="ab-template-"] .form-control {
+        font-size: max(16px, 1rem);
+    }
 }
 
 /* Base Form Styling overrides */
@@ -32,7 +50,8 @@ body[class*="ab-template-"] .btn-primary {
     color: var(--ab-btn-text);
     border-radius: var(--ab-btn-radius);
     padding: 0.6rem 1rem;
-    font-weight: 500;
+    font-weight: 600;
+    min-height: 44px;
 }
 
 body[class*="ab-template-"] .btn-primary:hover {
@@ -64,7 +83,8 @@ body[class*="ab-template-"] :is(a, button, input, select, textarea):focus-visibl
 body.ab-template-split main {
     display: flex;
     min-height: 100vh;
-    width: 100vw;
+    min-height: 100dvh;
+    width: 100%;
 }
 
 body.ab-template-split .ab-split-aside {
@@ -218,6 +238,7 @@ body.ab-template-minimal .container {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 body[class*="ab-template-"].ab-template-minimal .card {
@@ -231,6 +252,7 @@ body[class*="ab-template-"].ab-template-minimal .card {
 body.ab-template-sidebar main {
     display: flex;
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
 }
 
@@ -288,7 +310,7 @@ body.ab-dark-on {
     background-color: #020617;
 }
 
-body.ab-dark-on a:not(.btn) {
+body.ab-dark-on[class*="ab-template-"] a:not(.btn) {
     color: #93c5fd;
 }
 
@@ -333,7 +355,7 @@ body.ab-dark-on .text-muted {
         background-color: #020617;
     }
 
-    body.ab-dark-auto a:not(.btn) {
+    body.ab-dark-auto[class*="ab-template-"] a:not(.btn) {
         color: #93c5fd;
     }
 
@@ -523,4 +545,175 @@ body.ab-social-hide-labels .o_login_auth .list-group-item span {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+}
+
+/* A contour pattern for the mesh brand panel, with no image request. */
+body.ab-bg-mesh .ab-split-aside {
+    overflow: hidden;
+    isolation: isolate;
+}
+body.ab-bg-mesh .ab-split-aside::before,
+body.ab-bg-mesh .ab-split-aside::after {
+    content: "";
+    position: absolute;
+    width: 155%;
+    height: 90%;
+    pointer-events: none;
+    background: repeating-radial-gradient(ellipse closest-side,
+        transparent 0 4%, #ffffff38 4.12% 4.25%, transparent 4.38% 5%);
+    mask-image: radial-gradient(ellipse closest-side, #000 40%, transparent 100%);
+    transform: rotate(-28deg);
+}
+body.ab-bg-mesh .ab-split-aside::before {
+    inset: -40% auto auto -55%;
+}
+body.ab-bg-mesh .ab-split-aside::after {
+    inset: auto -40% -36% auto;
+    transform: rotate(-40deg);
+}
+body.ab-bg-mesh .ab-split-aside .ab-tagline {
+    margin: 0 !important;
+    font-size: clamp(2rem, 4.6vw, 5.5rem);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.12;
+    opacity: 1;
+}
+body.ab-bg-mesh .ab-split-aside .ab-logo + .ab-tagline {
+    margin-top: 1rem !important;
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    letter-spacing: -.02em;
+}
+body[class*="ab-template-"] .ab-welcome-block {
+    margin-bottom: 1.75rem !important;
+}
+body[class*="ab-template-"] .ab-welcome-subtitle {
+    font-size: .98rem;
+    line-height: 1.5;
+}
+body:is(.ab-template-split, .ab-template-sidebar) .ab-welcome-block {
+    text-align: start !important;
+}
+body.ab-template-split .container .card {
+    max-width: 440px !important;
+}
+body[class*="ab-template-"] .form-label {
+    font-weight: 550;
+    margin-bottom: .45rem;
+}
+body[class*="ab-template-"] .form-control:focus-visible {
+    outline: none !important;
+    border-color: var(--ab-primary);
+    box-shadow: 0 0 0 3px rgba(var(--ab-primary-rgb), .15);
+}
+body[class*="ab-template-"] .input-group:focus-within {
+    border-radius: var(--ab-input-radius);
+    box-shadow: 0 0 0 3px rgba(var(--ab-primary-rgb), .15);
+}
+body[class*="ab-template-"] .input-group .form-control:focus {
+    box-shadow: none;
+}
+body[class*="ab-template-"] .input-group .btn:last-child {
+    min-width: 44px;
+    border-start-end-radius: var(--ab-input-radius);
+    border-end-end-radius: var(--ab-input-radius);
+}
+body[class*="ab-template-"] .input-group:focus-within .btn:last-child {
+    border-color: var(--ab-primary);
+}
+body[class*="ab-template-"] .oe_login_buttons .btn {
+    min-height: 46px;
+    border-radius: var(--ab-btn-radius);
+}
+@media (max-width: 575px) {
+    body.ab-template-split .container { padding: 1.5rem .75rem; }
+    body.ab-bg-mesh .ab-split-aside { padding: 2.5rem 1rem; }
+    body.ab-bg-mesh .ab-split-aside::before,
+    body.ab-bg-mesh .ab-split-aside::after {
+        height: 320px;
+        width: 380px;
+    }
+}
+
+/* Allow centered forms to grow for translations and short screens. */
+body.ab-template-centered main {
+    display: flex;
+    align-items: center;
+    min-height: 100dvh;
+}
+body.ab-template-centered main .container .card {
+    width: 100%;
+    max-width: 430px !important;
+    padding: clamp(0px, 3vw, 16px);
+}
+body.ab-template-centered .ab-card-header {
+    padding-bottom: 0 !important;
+    margin-bottom: 1rem !important;
+}
+@media (forced-colors: active) {
+    body[class*="ab-template-"] .form-control:focus-visible {
+        outline: 2px solid Highlight !important;
+    }
+}
+
+/* Horizon and Folio reuse the split form and its mobile reading order. */
+body.ab-template-horizon .ab-split-aside {
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: clamp(3rem, 14vh, 10rem);
+    flex: 1.25;
+}
+.ab-landscape {
+    position: absolute;
+    width: 100%;
+    height: 70%;
+    inset: auto 0 0;
+    pointer-events: none;
+}
+.ab-sun {
+    position: absolute;
+    left: 65%;
+    bottom: 36%;
+    transform: translate(-50%, 50%);
+    width: min(24%, 22vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff1ce;
+    box-shadow: 0 0 0 min(4vw, 4vh) #ffeec421;
+}
+body.ab-template-horizon.ab-bg-image :is(.ab-landscape, .ab-sun) { display: none; }
+body:is(.ab-template-horizon, .ab-template-folio) .ab-tagline {
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    margin: 0 !important;
+    opacity: 1;
+    line-height: 1.13;
+}
+body:is(.ab-template-horizon, .ab-template-folio) .ab-logo + .ab-tagline {
+    margin-top: 16px !important;
+    font-size: clamp(1.25rem, 2vw, 2rem);
+}
+body.ab-template-folio .ab-split-aside {
+    margin: clamp(12px, 2vw, 32px);
+    border-radius: clamp(18px, 3vw, 46px);
+    overflow: hidden;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex: 1.35;
+    background-attachment: scroll !important;
+}
+body.ab-template-folio .ab-branding-content {
+    text-align: start;
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    body:is(.ab-template-horizon, .ab-template-folio) .ab-split-aside {
+        flex: none;
+        min-height: 180px;
+        padding: 24px;
+    }
+    body.ab-template-horizon .ab-landscape { height: 78%; }
+    body.ab-template-horizon .ab-sun { width: 56px; bottom: 39%; left: 72%; }
 }

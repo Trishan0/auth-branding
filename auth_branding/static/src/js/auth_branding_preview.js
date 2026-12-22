@@ -1,7 +1,7 @@
 /** @odoo-module **/
 
 import { registry } from "@web/core/registry";
-import { Component, onWillUnmount, proxy, signal, useOnChange, useProps } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, proxy, signal, useOnChange, useProps } from "@odoo/owl";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 
@@ -11,8 +11,9 @@ export class AuthBrandingColorField extends Component {
     props = useProps({ ...standardFieldProps });
 
     setup() {
-        this.state = proxy({
-            color: this.props.record.data[this.props.name] || "#000000",
+        this.state = proxy({ color: this.color });
+        useOnChange(() => [this.color], () => {
+            this.state.color = this.color;
         });
     }
 
@@ -65,7 +66,7 @@ registry.category("fields").add("auth_branding_template_picker", {
 });
 
 
-const PREVIEW_FIELDS = [
+export const PREVIEW_FIELDS = [
     "company_id", "template", "tagline", "primary_color", "secondary_color",
     "background_type", "background_color", "gradient_start", "gradient_end",
     "gradient_direction", "background_overlay_opacity", "font_family", "text_color",
@@ -81,21 +82,29 @@ const PREVIEW_FIELDS = [
     "powered_by_text", "powered_by_url",
     "custom_css",
 ];
-const URL_EXCLUDED_FIELDS = new Set(["custom_css"]);
-const BOOLEAN_FIELDS = new Set([
-    "show_manage_databases",
-    "show_powered_by_odoo",
-    "glassmorphism",
-    "hide_social_labels",
-    "show_loading_animation",
-]);
 
-
-// 3. Preview Widget
+const DEVICES = {
+    desktop: [1280, 800],
+    tablet: [768, 1024],
+    mobile: [390, 844],
+};
 export class AuthBrandingPreview extends Component {
     static template = "auth_branding.PreviewWidget";
     props = useProps({ ...standardWidgetProps });
     previewFrame = signal(null);
+    shell = signal(null);
+
+    get viewport() {
+        const [width, height] = DEVICES[this.state.device];
+        const scale = this.state.zoom || Math.min(
+            1, this.state.availableWidth / width, this.state.availableHeight / height
+        );
+        return {
+            width, height, scale,
+            percent: Math.round(scale * 100),
+            style: `--ab-preview-width:${width}px;--ab-preview-height:${height}px;--ab-preview-scale:${scale}`,
+        };
+    }
 
     setup() {
         this.state = proxy({
@@ -104,8 +113,38 @@ export class AuthBrandingPreview extends Component {
             mode: "draft",
             iframeSrc: "",
             ready: false,
+            zoom: 0,
+            compare: false,
+            divider: 50,
+            availableWidth: 420,
+            availableHeight: 660,
         });
-        this.reloadTimeout = null;
+        const fitHeight = () => {
+            // Leave room for the workspace header and the device toolbar.
+            this.state.availableHeight = Math.max(240, window.innerHeight - 380);
+        };
+        const observer = new ResizeObserver(([entry]) => {
+            this.state.availableWidth = Math.max(1, Math.floor(entry.contentRect.width));
+        });
+        // Odoo can start the lazy frontend bundle after the frame's load event.
+        const onReceiverReady = (event) => {
+            if (
+                event.origin === window.location.origin &&
+                event.source === this.previewFrame()?.contentWindow &&
+                event.data?.type === "auth_branding:ready"
+            ) {
+                this.onIframeLoad();
+            }
+        };
+        onMounted(() => {
+            observer.observe(this.shell());
+            fitHeight();
+            window.addEventListener("resize", fitHeight);
+            window.addEventListener("message", onReceiverReady);
+        });
+        onWillUnmount(() => window.removeEventListener("message", onReceiverReady));
+        onWillUnmount(() => window.removeEventListener("resize", fitHeight));
+        onWillUnmount(() => observer.disconnect());
 
         // Reload the iframe only when the page structure changes.
         useOnChange(
@@ -120,9 +159,12 @@ export class AuthBrandingPreview extends Component {
             },
             () => {
                 const newSrc = this.buildPreviewUrl(this.props.record.data);
-                this.state.ready = false;
                 clearTimeout(this.reloadTimeout);
+                if (this.state.iframeSrc === newSrc) {
+                    return;
+                }
                 this.reloadTimeout = setTimeout(() => {
+                    this.state.ready = false;
                     this.state.iframeSrc = newSrc;
                 }, 120);
             }
@@ -131,7 +173,8 @@ export class AuthBrandingPreview extends Component {
         // Push every other change to the loaded iframe without reloading it.
         useOnChange(
             () => [
-                this.state.iframeSrc,
+                this.state.mode,
+                this.state.page,
                 ...PREVIEW_FIELDS.map((fieldName) =>
                     this.extractValue(this.props.record.data[fieldName])
                 ),
@@ -170,34 +213,48 @@ export class AuthBrandingPreview extends Component {
         return values;
     }
 
-    buildPreviewUrl(data) {
+    get savedPreviewUrl() {
+        return this.buildPreviewUrl(this.props.record.data, false);
+    }
+
+    get publishedUrl() {
+        return this.buildPreviewUrl(this.props.record.data, false, "published");
+    }
+
+    zoomBy(amount) {
+        this.state.zoom = Math.min(2, Math.max(0.2, (this.viewport.percent + amount) / 100));
+    }
+
+    toggleCompare() {
+        this.state.mode = "draft";
+        this.state.compare = !this.state.compare;
+    }
+
+    buildPreviewUrl(data, embedded = true, mode = this.state.mode) {
         const params = new URLSearchParams({
             page: this.state.page,
-            mode: this.state.mode,
+            mode,
         });
-        if (this.state.mode === "published") {
-            const companyId = this.extractValue(data.company_id);
-            if (companyId) {
-                params.append("company_id", companyId);
-            }
-            return `/auth_branding/preview?${params.toString()}`;
+        const companyId = this.extractValue(data.company_id);
+        if (companyId) {
+            params.set("company_id", companyId);
         }
-        for (const fieldName of PREVIEW_FIELDS) {
-            if (URL_EXCLUDED_FIELDS.has(fieldName)) {
-                continue;
-            }
-            const value = this.extractValue(data[fieldName]);
-            if (BOOLEAN_FIELDS.has(fieldName) && value !== undefined) {
-                params.append(fieldName, value ? "true" : "false");
-            } else if (value !== undefined && value !== false && value !== "") {
-                params.append(fieldName, value);
+        // Only layout needs server rendering. Send draft copy and styling via postMessage.
+        if (embedded && mode === "draft") {
+            params.set("embedded", "1");
+            if (data.template) {
+                params.set("template", data.template);
             }
         }
-        return `/auth_branding/preview?${params.toString()}`;
+        return `/auth_branding/preview?${params}`;
     }
 
     sendPreviewUpdate() {
-        if (this.state.mode !== "draft") {
+        if (
+            !this.state.ready ||
+            this.state.mode !== "draft" ||
+            this.state.iframeSrc !== this.buildPreviewUrl(this.props.record.data)
+        ) {
             return;
         }
         const frameWindow = this.previewFrame()?.contentWindow;
@@ -220,6 +277,7 @@ export class AuthBrandingPreview extends Component {
     }
 
     setMode(mode) {
+        this.state.compare = false;
         this.state.mode = mode;
     }
 

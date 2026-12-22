@@ -1,7 +1,7 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from .auth_branding_config import AuthBrandingConfig
+from .auth_branding_config import LAYOUTS, AuthBrandingConfig
 
 
 class AuthBrandingPreset(models.Model):
@@ -53,13 +53,7 @@ class AuthBrandingPreset(models.Model):
     )
 
     template = fields.Selection(
-        [
-            ("centered", "Centered Card"),
-            ("split", "Split Screen"),
-            ("fullbleed", "Full Bleed Background"),
-            ("minimal", "Minimal"),
-            ("sidebar", "Sidebar"),
-        ],
+        LAYOUTS,
         default="centered",
         required=True,
     )
@@ -77,6 +71,7 @@ class AuthBrandingPreset(models.Model):
         [
             ("solid", "Solid Color"),
             ("gradient", "Gradient"),
+            ("mesh", "Mesh Gradient"),
             ("animated_gradient", "Animated Gradient"),
             ("image", "Image"),
         ],
@@ -147,10 +142,13 @@ class AuthBrandingPreset(models.Model):
             "name",
             "description",
             "is_system",
+            "template",
+            "split_alignment",
             "background_type",
             "background_color",
             "gradient_start",
             "gradient_end",
+            "gradient_direction",
             "card_background_color",
             "primary_color",
             "button_color",
@@ -199,7 +197,11 @@ class AuthBrandingPreset(models.Model):
 
     def get_values_for_editor(self):
         self.ensure_one()
-        return {field_name: self[field_name] for field_name in self.CONFIG_FIELDS}
+        values = {field_name: self[field_name] for field_name in self.CONFIG_FIELDS}
+        # Applying a palette alone should never erase the company's uploaded photo.
+        if not values["background_image"]:
+            del values["background_image"]
+        return values
 
     def apply_preset(self, config_id):
         self.ensure_one()
